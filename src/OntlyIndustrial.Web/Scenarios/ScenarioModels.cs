@@ -23,7 +23,11 @@ public sealed class ConveyorDefinition
     public string Name { get; set; } = string.Empty;
     public double LengthMeters { get; set; }
     public double NominalSpeedMetersPerSecond { get; set; }
-    public Conveyor ToDomain() => new(Id, Name, LengthMeters, NominalSpeedMetersPerSecond);
+    public Conveyor ToDomain() => new(
+        new EntityId(Id),
+        new EntityName(Name),
+        new PositionMeters(LengthMeters),
+        new SpeedMetersPerSecond(NominalSpeedMetersPerSecond));
 }
 
 public sealed class MotorDefinition
@@ -33,14 +37,19 @@ public sealed class MotorDefinition
     public double ZoneStartMeters { get; set; }
     public double ZoneEndMeters { get; set; }
     public double NominalCurrentAmps { get; set; }
-    public Motor ToDomain() => new(Id, Name, ZoneStartMeters, ZoneEndMeters, NominalCurrentAmps);
+    public Motor ToDomain() => new(
+        new EntityId(Id),
+        new EntityName(Name),
+        new PositionMeters(ZoneStartMeters),
+        new PositionMeters(ZoneEndMeters),
+        new CurrentAmps(NominalCurrentAmps));
 }
 
 public sealed class TruckDefinition
 {
     public string Id { get; set; } = string.Empty;
     public string Name { get; set; } = string.Empty;
-    public Truck ToDomain() => new(Id, Name);
+    public Truck ToDomain() => new(new EntityId(Id), new EntityName(Name));
 }
 
 public sealed class PackageDefinition
@@ -48,7 +57,10 @@ public sealed class PackageDefinition
     public string Id { get; set; } = string.Empty;
     public double WeightKg { get; set; }
     public double InitialPositionMeters { get; set; }
-    public Package ToDomain() => new(Id, WeightKg, InitialPositionMeters);
+    public Package ToDomain() => new(
+        new EntityId(Id),
+        new WeightKg(WeightKg),
+        new PositionMeters(InitialPositionMeters));
 }
 
 public sealed class RelationshipDefinition
@@ -150,7 +162,7 @@ public sealed class ScenarioPythonApi
 {
     public ScenarioFrameBuilder Frame(double conveyorSpeed) => new(conveyorSpeed);
     public Package Move(Package package, double positionMeters) =>
-        package with { PositionMeters = positionMeters };
+        package with { PositionMeters = new PositionMeters(positionMeters) };
 }
 
 public sealed class ScenarioFrameBuilder(double conveyorSpeed)

@@ -1,5 +1,6 @@
 using Microsoft.CodeAnalysis.CSharp.Scripting;
 using Microsoft.CodeAnalysis.Scripting;
+using OntlyIndustrial.Domain;
 using PySharpLib;
 using PySharpLib.Runtime;
 using YamlDotNet.Serialization;
@@ -168,19 +169,19 @@ public sealed class ScenarioCatalog
     private static ScenarioFrame DefaultScenarioBehavior(ScenarioScriptContext context)
     {
         var speed = Math.Max(.4,
-            context.Conveyor.NominalSpeedMetersPerSecond -
-            context.InitialPackages.Max(item => item.WeightKg) * .005);
+            context.Conveyor.NominalSpeedMetersPerSecond.Value -
+            context.InitialPackages.Max(item => item.WeightKg.Value) * .005);
         var packages = context.InitialPackages.Select((item, index) => item with
         {
-            PositionMeters = Math.Min(
-                context.Conveyor.LengthMeters,
-                item.PositionMeters + context.Elapsed.TotalSeconds * speed * (1 + index * .025))
+            PositionMeters = new PositionMeters(Math.Min(
+                context.Conveyor.LengthMeters.Value,
+                item.PositionMeters.Value + context.Elapsed.TotalSeconds * speed * (1 + index * .025)))
         }).ToArray();
         var currents = context.Motors.ToDictionary(
-            motor => motor.Id,
-            motor => motor.NominalCurrentAmps + packages
-                .Where(item => item.PositionMeters >= motor.ZoneStartMeters && item.PositionMeters < motor.ZoneEndMeters)
-                .Sum(item => item.WeightKg) * .30);
+            motor => motor.Id.Value,
+            motor => motor.NominalCurrentAmps.Value + packages
+                .Where(item => item.PositionMeters.Value >= motor.ZoneStartMeters.Value && item.PositionMeters.Value < motor.ZoneEndMeters.Value)
+                .Sum(item => item.WeightKg.Value) * .30);
         return new ScenarioFrame(speed, packages, currents);
     }
 

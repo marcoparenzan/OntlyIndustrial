@@ -95,16 +95,23 @@ The producer uses one JSON envelope. `Fabric:IncludeNullFields=true` keeps every
 field, including `null` values, to stabilize Eventstream schema inference. Set
 it to `false` and restart the Web application to omit null fields.
 
+`Motor`, `Conveyor`, `Package`, and `Truck`, together with their scalar value
+objects, are generated from the Ontly contract by the `Ontly.Generators` NuGet
+analyzer. The Fabric adapter unwraps those values into the existing envelope,
+so this domain change does not alter the Eventstream contract.
+
 ## Local startup
 
-Prerequisites: .NET SDK 10 and the ecosystem repositories at the sibling paths
-used by `ProjectReference` (`repos/PySharp`, `repos/ontly`, and
-`MarcoParenzan/RalfAI`). This keeps the laboratory aligned with local versions
-under development. For distribution, publish packages and replace project references.
+Prerequisites: .NET SDK 10, the local NuGet feed containing
+`Ontly.Domain`, `Ontly.CSharp`, and `Ontly.Generators` version `0.1.0`, plus the
+PySharp and RalfAI repositories at the sibling paths used by `ProjectReference`.
+Ontly is consumed only through packages; its Roslyn analyzer generates the core
+domain during the build.
 
 ```powershell
 dotnet restore
 dotnet build OntlyIndustrial.slnx
+dotnet test OntlyIndustrial.slnx
 dotnet run --project src/OntlyIndustrial.Web
 ```
 

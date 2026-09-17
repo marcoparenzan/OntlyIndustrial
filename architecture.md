@@ -48,14 +48,17 @@ boundaries without introducing premature libraries.
 
 | Area in `OntlyIndustrial.Web` | Responsibility |
 |---|---|
-| `Domain/` | entities, telemetry, business events, relationships, and snapshots |
+| `Domain/` | runtime aggregates around Ontly-generated entities and scalars |
 | `Scenarios/` | scenario host, catalog, and PySharp adapter |
 | `Simulation/` | deterministic execution and run `RunId` |
 | `Fabric/` | Ontly contract, schema registry, Eventhouse queries, and Event Hubs publishing |
 | `Exploration/` | configured questions, API, evidence trail, and Ralf chat |
 | `Components/` | host and UI without industrial coordinates encoded in markup |
 
-YAML, scripts, and images are external configuration under `$(configFolder)`.
+The core entity contract is compiled from
+`ops/config/Contracts/industrial.contract.yaml` by the `Ontly.Generators` NuGet
+analyzer. YAML, scripts, and images used at runtime are external configuration
+under `$(configFolder)`.
 `OntlyIndustrial:ConfigurationRoot` sets the root path. At startup, the Web
 application also loads `$(configFolder)\appsettings.json`, which contains the
 `Fabric` block. Credentials do not live in the project and are not published as
@@ -78,6 +81,7 @@ move into another process later.
 
 ```text
 Web host
+  |-- Ontly.Generators -> generated Motor, Conveyor, Package, Truck + scalars
   |-- external configuration root
   |     |-- HmiLayout YAML + layout.csx + assets
   |     |-- IndustrialScenario YAML + behavior.py
@@ -123,10 +127,11 @@ the question catalog, and eventually derived rules. The Web application exposes
 a minimal API to scripts and builds immutable domain objects.
 
 Ontly describes what crosses the boundary: entities, value objects, and
-messages. At startup, the external contract is loaded and compiled. Before
-publishing, each payload is checked against its expected Ontly type. JSON stays
-compatible with Eventstream, but it is no longer an implicit agreement encoded
-only in the publisher.
+messages. During the build, its analyzer generates the core entity records and
+scalar value objects. At startup, the external contract is loaded and compiled
+again for boundary validation. Before publishing, each payload is checked
+against its expected Ontly type. The Fabric adapter unwraps scalar values into
+the existing flat envelope, so Eventstream mappings remain unchanged.
 
 Ralf interprets natural language, selects an allow-listed question, and explains
 the evidence trail. It cannot submit arbitrary KQL. Without an AI provider, the

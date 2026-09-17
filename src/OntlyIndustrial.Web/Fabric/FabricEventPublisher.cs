@@ -69,20 +69,20 @@ public sealed class FabricEventPublisher : IAsyncDisposable
             SchemaVersion = "1.1",
             RunId = snapshot.RunId,
             Timestamp = snapshot.Timestamp,
-            EntityId = package?.Id ?? snapshot.Conveyor.Id,
+            EntityId = package?.Id.Value ?? snapshot.Conveyor.Id.Value,
             Metric = "position",
-            Value = package?.PositionMeters ?? 0,
+            Value = package?.PositionMeters.Value ?? 0,
             EventType = businessEvent?.EventType ?? "PackageLoaded",
-            SubjectId = businessEvent?.SubjectId ?? package?.Id ?? "P001",
-            TargetId = businessEvent?.TargetId ?? snapshot.Truck.Id,
-            PackageId = package?.Id ?? "P001",
-            WeightKg = package?.WeightKg ?? 0,
-            PositionMeters = package?.PositionMeters ?? 0,
-            CurrentAmps = motor is null ? 0 : snapshot.MotorCurrents.GetValueOrDefault(motor.Id),
+            SubjectId = businessEvent?.SubjectId ?? package?.Id.Value ?? "P001",
+            TargetId = businessEvent?.TargetId ?? snapshot.Truck.Id.Value,
+            PackageId = package?.Id.Value ?? "P001",
+            WeightKg = package?.WeightKg.Value ?? 0,
+            PositionMeters = package?.PositionMeters.Value ?? 0,
+            CurrentAmps = motor is null ? 0 : snapshot.MotorCurrents.GetValueOrDefault(motor.Id.Value),
             SpeedMetersPerSecond = snapshot.ConveyorSpeed,
-            MotorId = motor?.Id ?? "M01",
-            ConveyorId = snapshot.Conveyor.Id,
-            TruckId = snapshot.Truck.Id
+            MotorId = motor?.Id.Value ?? "M01",
+            ConveyorId = snapshot.Conveyor.Id.Value,
+            TruckId = snapshot.Truck.Id.Value
         };
 
         await _client.SendAsync([CreateEventData(payload, "Configuration", snapshot.RunId, "ConfigurationMessage")], cancellationToken);
@@ -123,7 +123,7 @@ public sealed class FabricEventPublisher : IAsyncDisposable
     private EventData CreateEventData(EventEnvelope payload, string messageType, string runId, string contractType)
     {
         _contracts.ValidatePayload(contractType, payload);
-        var eventData = new EventData(JsonSerializer.Serialize(payload, _jsonOptions))
+        var eventData = new EventData(SerializePayload(payload))
         {
             ContentType = "application/json"
         };
@@ -131,6 +131,9 @@ public sealed class FabricEventPublisher : IAsyncDisposable
         eventData.Properties["RunId"] = runId;
         return eventData;
     }
+
+    internal string SerializePayload(EventEnvelope payload) =>
+        JsonSerializer.Serialize(payload, _jsonOptions);
 
     public async ValueTask DisposeAsync()
     {
@@ -146,7 +149,7 @@ public sealed class FabricEventPublisher : IAsyncDisposable
         return new UriBuilder(Uri.UriSchemeHttps, properties.Endpoint.Host).Uri;
     }
 
-    private sealed class EventEnvelope
+    internal sealed class EventEnvelope
     {
         public required string MessageType { get; init; }
         public string? SchemaVersion { get; init; }

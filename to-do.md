@@ -40,7 +40,9 @@ Updated September 17, 2026.
 - [ ] Extend the service with asset and timeline queries.
 - [x] Chat based on the same controlled endpoints.
 - [ ] Configure the Ralf provider in the environment. Fallback mode already works.
-- [ ] Replace reflective validation with directly consumed generated Ontly types.
+- [x] Generate core entities and scalar value objects with the Ontly analyzer package.
+- [x] Protect the existing Fabric envelope with exact JSON compatibility tests.
+- [ ] Evaluate generated message DTO consumption only if it can preserve the current flat envelope exactly.
 - [ ] Migrate `layout.csx` to PySharp if one definition language is preferred.
 - [ ] Add Microsoft Entra authentication and per-source authorization.
 - [ ] Add automated tests for queries, units, and the observed/estimated distinction.

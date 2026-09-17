@@ -110,5 +110,6 @@ definitions instead of being hidden in the prompt.
 
 ## After the demo
 
-Use `next.md` to discuss timelines, run comparison, authentication, and direct
-consumption of generated Ontly types.
+Use `next.md` to discuss timelines, run comparison, authentication, and the
+next Ontly boundary: deciding whether generated message DTOs can replace the
+transport adapter without changing the established Fabric envelope.

@@ -44,9 +44,11 @@ queries. Without an AI provider, it uses a deterministic fallback.
 ### 4. External definitions
 
 Physical behavior is defined in `behavior.py` and executed by PySharp. The
-question catalog is Python, and Ontly defines the Event Hub boundary. Next steps:
+question catalog is Python, and Ontly defines and generates the core domain.
+`Ontly.Domain`, `Ontly.CSharp`, and `Ontly.Generators` are consumed from the
+local NuGet feed. Next steps:
 
 - migrate the HMI mapping from C# Script to PySharp
-- generate and consume Ontly C# types directly instead of using boundary validation only
+- evaluate generated message DTOs only behind exact Fabric wire-compatibility tests
 - add executors for timelines, assets, and run comparison
 - add Microsoft Entra authentication and conversation auditing

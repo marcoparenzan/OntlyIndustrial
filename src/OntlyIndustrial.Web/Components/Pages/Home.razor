@@ -132,9 +132,9 @@
 
                     @foreach (var package in Snapshot.Packages)
                     {
-                        <button class="package-unit" style="@PackageStyle(package)" aria-label="Select package @package.Id" @onclick="() => Select(package.Id)">
+                        <button class="package-unit" style="@PackageStyle(package)" aria-label="Select package @package.Id" @onclick="() => Select(package.Id.Value)">
                             <span>@package.Id</span>
-                            <i class="sprite sprite-package @(SelectedId == package.Id ? "selected" : null)" style="@SpriteStyle(Visual("collection"))"></i>
+                            <i class="sprite sprite-package @(SelectedId == package.Id.Value ? "selected" : null)" style="@SpriteStyle(Visual("collection"))"></i>
                         </button>
                     }
 
@@ -216,13 +216,13 @@
     private string HmiAssetStyle => $"--scene-sprite:url('{Hmi.AssetUrl(Visual("conveyor").Asset)}')";
 
     private string ShortRunId => Snapshot.RunId.Length > 12 ? $"…{Snapshot.RunId[^12..]}" : Snapshot.RunId;
-    private int PackagesInMotion => Snapshot.Packages.Count(package => package.PositionMeters < Snapshot.Conveyor.LengthMeters);
+    private int PackagesInMotion => Snapshot.Packages.Count(package => package.PositionMeters.Value < Snapshot.Conveyor.LengthMeters.Value);
     private double PeakCurrent => Snapshot.MotorCurrents.Values.DefaultIfEmpty(0).Max();
-    private Package? SelectedPackage => Snapshot.Packages.FirstOrDefault(package => package.Id == SelectedId);
+    private Package? SelectedPackage => Snapshot.Packages.FirstOrDefault(package => package.Id.Value == SelectedId);
     private Motor? SelectedPackageMotor => SelectedPackage is null ? null : MotorZoneResolver.DetermineMotor(SelectedPackage, Snapshot.Motors, Snapshot.Conveyor);
     private double MotorCurrent(string id) => Snapshot.MotorCurrents.GetValueOrDefault(id);
     private double PackageLeft(Package package) =>
-        CurrentHmiFrame.Visuals.TryGetValue(package.Id, out var visual)
+        CurrentHmiFrame.Visuals.TryGetValue(package.Id.Value, out var visual)
             ? visual.X
             : Visual("collection").Boundary.X;
 
@@ -232,19 +232,19 @@
         return $"{Css("package", template.Boundary)};--package-x:{Percent(PackageLeft(package))}";
     }
 
-    private object? SelectedAsset => Snapshot.Packages.FirstOrDefault(package => package.Id == SelectedId) as object
-        ?? Snapshot.Motors.FirstOrDefault(motor => motor.Id == SelectedId) as object
-        ?? (SelectedId == Snapshot.Truck.Id ? Snapshot.Truck as object : null)
-        ?? (SelectedId == Snapshot.Conveyor.Id ? Snapshot.Conveyor as object : null);
+    private object? SelectedAsset => Snapshot.Packages.FirstOrDefault(package => package.Id.Value == SelectedId) as object
+        ?? Snapshot.Motors.FirstOrDefault(motor => motor.Id.Value == SelectedId) as object
+        ?? (SelectedId == Snapshot.Truck.Id.Value ? Snapshot.Truck as object : null)
+        ?? (SelectedId == Snapshot.Conveyor.Id.Value ? Snapshot.Conveyor as object : null);
 
     private string SelectedKind => SelectedAsset switch { Package => "PACKAGE", Motor => "MOTOR", Truck => "TRUCK", Conveyor => "CONVEYOR", _ => "ASSET" };
     private string SelectedSpriteClass => SelectedAsset switch { Package => "sprite-package", Motor => "sprite-motor", Truck => "sprite-truck", Conveyor => "sprite-conveyor", _ => "sprite-package" };
 
     private IEnumerable<KeyValuePair<string, string>> SelectedProperties => SelectedAsset switch
     {
-        Package package => new[] { new KeyValuePair<string, string>("Weight", $"{package.WeightKg:0.0} kg"), new("Position", $"{package.PositionMeters:0.00} m"), new("Status", package.PositionMeters < Snapshot.Conveyor.LengthMeters ? "Moving" : "Loaded"), new("Current motor", MotorZoneResolver.DetermineMotor(package, Snapshot.Motors, Snapshot.Conveyor)?.Id ?? "none") },
-        Motor motor => new[] { new KeyValuePair<string, string>("Zone", $"{motor.ZoneStartMeters:0}-{motor.ZoneEndMeters:0} m"), new("Nominal", $"{motor.NominalCurrentAmps:0.0} A"), new("Current", $"{MotorCurrent(motor.Id):0.00} A"), new("Status", Simulation.IsRunning ? "Running" : "Ready") },
-        Conveyor conveyor => new[] { new KeyValuePair<string, string>("Length", $"{conveyor.LengthMeters:0} m"), new("Speed", $"{Snapshot.ConveyorSpeed:0.00} m/s"), new("Packages", PackagesInMotion.ToString(CultureInfo.InvariantCulture)) },
+        Package package => new[] { new KeyValuePair<string, string>("Weight", $"{package.WeightKg.Value:0.0} kg"), new("Position", $"{package.PositionMeters.Value:0.00} m"), new("Status", package.PositionMeters.Value < Snapshot.Conveyor.LengthMeters.Value ? "Moving" : "Loaded"), new("Current motor", MotorZoneResolver.DetermineMotor(package, Snapshot.Motors, Snapshot.Conveyor)?.Id.Value ?? "none") },
+        Motor motor => new[] { new KeyValuePair<string, string>("Zone", $"{motor.ZoneStartMeters.Value:0}-{motor.ZoneEndMeters.Value:0} m"), new("Nominal", $"{motor.NominalCurrentAmps.Value:0.0} A"), new("Current", $"{MotorCurrent(motor.Id.Value):0.00} A"), new("Status", Simulation.IsRunning ? "Running" : "Ready") },
+        Conveyor conveyor => new[] { new KeyValuePair<string, string>("Length", $"{conveyor.LengthMeters.Value:0} m"), new("Speed", $"{Snapshot.ConveyorSpeed:0.00} m/s"), new("Packages", PackagesInMotion.ToString(CultureInfo.InvariantCulture)) },
         Truck => new[] { new KeyValuePair<string, string>("Status", PackagesInMotion == 0 ? "Loaded" : "Receiving"), new("Destination", "Loading bay") },
         _ => []
     };

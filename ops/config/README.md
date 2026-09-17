@@ -2,7 +2,9 @@
 
 This directory mirrors the external OntlyIndustrial configuration without
 environment-specific values or credentials. It is safe to use as a starting
-point, but it is not loaded directly by the application.
+point. Most files are not loaded directly by the application, but
+`Contracts/industrial.contract.yaml` is deliberately consumed at build time by
+the `Ontly.Generators` analyzer.
 
 ## Create a local configuration
 
@@ -16,6 +18,10 @@ point, but it is not loaded directly by the application.
 5. Prefer environment variables or a secret store for connection strings and
    client secrets.
 6. Restart the application after changing any definition.
+
+When the contract shape changes, update this template and the external copy,
+then rebuild before restarting. The generated CLR domain comes from this copy;
+the active external copy provides runtime boundary validation.
 
 Example directory layout:
 
@@ -38,4 +44,3 @@ still uses `layout.csx`, as declared by `layout.yaml`.
 Never commit a populated copy of `appsettings.json`. In particular, do not commit
 tenant IDs, client IDs, client secrets, Event Hubs connection strings, Fabric
 query endpoints, or database identifiers.
-

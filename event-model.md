@@ -1,10 +1,11 @@
 # Event contract 1.1
 
-The contract source is `Contracts/industrial.contract.yaml` under the external
-configuration root. Ontly declares domain scalars, entities, and DTOs. At
-startup, the Web application loads and compiles the contract. Before creating
-`EventData`, it checks that each payload satisfies the required attributes of
-`TelemetryMessage`, `BusinessEventMessage`, or `ConfigurationMessage`.
+Ontly declares domain scalars, entities, and DTOs in
+`Contracts/industrial.contract.yaml`. The sanitized copy under `ops/config` is
+compiled at build time by the `Ontly.Generators` analyzer. The active external
+copy is loaded again at startup so the application can validate each payload
+against `TelemetryMessage`, `BusinessEventMessage`, or `ConfigurationMessage`
+before creating `EventData`.
 
 Every record contains `MessageType`, `RunId`, and `Timestamp`. `RunId` identifies
 a simulator run and allows repeated demos without mixing their results.
@@ -16,8 +17,11 @@ application to omit null properties. The option lives in the `Fabric` block of
 `$(configFolder)\appsettings.json`.
 
 The JSON envelope remains deliberately flat to preserve Eventstream mappings
-and update policies. Ontly governs the boundary domain while the transport
-shape stays optimized for ingestion and compatibility.
+and update policies. Generated scalar value objects are unwrapped by the Fabric
+adapter before serialization. Ontly governs the boundary domain while the
+transport shape stays optimized for ingestion and compatibility. Regression
+tests verify exact JSON strings for both null-field modes and the complete
+configuration record.
 
 ## Telemetry
 

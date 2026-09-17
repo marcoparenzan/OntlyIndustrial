@@ -1,5 +1,5 @@
 context: IndustrialSimulation
-namespace: OntlyIndustrial.Contracts
+namespace: OntlyIndustrial.Domain
 
 scalars:
   MessageType:
@@ -44,14 +44,14 @@ scalars:
     min: 0
 
 types:
-  ConveyorEntity:
+  Conveyor:
     kind: model
     attributes:
       id: EntityId
       name: EntityName
       lengthMeters: PositionMeters
       nominalSpeedMetersPerSecond: SpeedMetersPerSecond
-  MotorEntity:
+  Motor:
     kind: model
     attributes:
       id: EntityId
@@ -59,13 +59,13 @@ types:
       zoneStartMeters: PositionMeters
       zoneEndMeters: PositionMeters
       nominalCurrentAmps: CurrentAmps
-  PackageEntity:
+  Package:
     kind: model
     attributes:
       id: EntityId
       weightKg: WeightKg
       positionMeters: PositionMeters
-  TruckEntity:
+  Truck:
     kind: model
     attributes:
       id: EntityId
@@ -121,4 +121,3 @@ types:
       motorId: EntityId
       conveyorId: EntityId
       truckId: EntityId
-

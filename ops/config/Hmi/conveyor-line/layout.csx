@@ -8,13 +8,12 @@ new Func<HmiScriptContext, HmiFrame>(context =>
     var outputRange = movement.XMax - movement.XMin;
 
     var visualStates = context.Snapshot.Packages.ToDictionary(
-        package => package.Id,
+        package => package.Id.Value,
         package =>
         {
-            var progress = Math.Clamp((package.PositionMeters - movement.InputMin) / inputRange, 0, 1);
+            var progress = Math.Clamp((package.PositionMeters.Value - movement.InputMin) / inputRange, 0, 1);
             return new HmiVisualState(movement.XMin + progress * outputRange, template.Boundary.Y);
         });
 
     return new HmiFrame(visualStates);
 })
-

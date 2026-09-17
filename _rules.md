@@ -32,6 +32,10 @@ documentation, and presentations in this repository.
 
 - PySharp scripts define simulation behavior and the supported question catalog.
 - Ontly contracts define the domain vocabulary and the Event Hub message boundary.
+- Generate core domain entities and scalar value objects with the
+  `Ontly.Generators` NuGet analyzer. Do not reintroduce handwritten duplicates.
+- Keep the build-time contract in `ops/config` and the active external contract
+  semantically aligned; rebuild whenever their domain shape changes.
 - C# owns hosting, security, the simulation clock, `RunId`, transport, validation,
   and allow-listed query executors.
 - HMI geometry is defined in YAML; the current snapshot-to-layout mapping remains
@@ -64,6 +68,9 @@ documentation, and presentations in this repository.
   repeated, deduplicate by the appropriate business key before deriving state.
 - Keep source events immutable; build corrected or enriched interpretations as
   derived data rather than rewriting the observation.
+- Unwrap generated Ontly scalars only at explicit adapters. The Fabric adapter
+  must preserve the established flat JSON field names, order, primitive types,
+  timestamp representation, and configured null-field behavior.
 
 ## Queries, APIs, and AI
 

@@ -41,12 +41,15 @@ $(configFolder)\
 
 ## Loading process
 
-1. ASP.NET reads the local configuration and resolves the external root.
-2. The Web application adds `$(configFolder)\appsettings.json` to the application configuration.
-3. `ScenarioCatalog` deserializes every `simulator.yaml` and `layout.yaml` file.
-4. PySharp runs definition scripts without CPython. The layout currently remains a C# script.
-5. Ontly loads and validates the Event Hub boundary contract.
-6. The server publishes only the `assets` subfolders of HMI layouts.
+1. During compilation, `Ontly.Generators` reads the sanitized contract in
+   `ops/config/Contracts/industrial.contract.yaml` as an MSBuild
+   `AdditionalFiles` input and generates the core domain records and scalars.
+2. ASP.NET reads the local configuration and resolves the external root.
+3. The Web application adds `$(configFolder)\appsettings.json` to the application configuration.
+4. `ScenarioCatalog` deserializes every `simulator.yaml` and `layout.yaml` file.
+5. PySharp runs definition scripts without CPython. The layout currently remains a C# script.
+6. Ontly loads the active external contract and validates the Event Hub boundary.
+7. The server publishes only the `assets` subfolders of HMI layouts.
 
 YAML, scripts, and Fabric configuration remain server-side. Changes to scenarios,
 layouts, scripts, or Fabric options require an application restart.
@@ -54,6 +57,12 @@ layouts, scripts, or Fabric options require an application restart.
 The external folder is the only location for active operational definitions.
 The repository template is a sanitized baseline for setup, review, and versioned
 examples; it never contains active credentials.
+
+The contract has a stricter rule than ordinary runtime configuration: its
+domain shape is compiled into the application. Keep the template and external
+copies semantically identical. After changing scalars or entity attributes,
+update both copies and rebuild before restarting the application. Changing only
+the external contract cannot change already compiled CLR types.
 
 ## Ralf chat
 

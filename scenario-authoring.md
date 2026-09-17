@@ -113,6 +113,9 @@ executor. Defining text does not grant access to arbitrary KQL.
 
 ## New message or entity
 
-Update `Contracts/industrial.contract.yaml`, declaring domain scalars before
-the type. On restart, Ontly validates and compiles the contract. The publisher
-rejects payloads missing attributes required by the declared type.
+Update both `ops/config/Contracts/industrial.contract.yaml` and the active
+external `Contracts/industrial.contract.yaml`, declaring domain scalars before
+the type. Rebuild the solution so `Ontly.Generators` regenerates the CLR domain,
+then restart the application. At runtime, Ontly validates the active contract
+and the publisher rejects payloads missing attributes required by the declared
+type. A contract shape change without a rebuild is unsupported.

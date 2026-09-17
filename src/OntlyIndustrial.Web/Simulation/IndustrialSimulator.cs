@@ -7,10 +7,10 @@ public static class MotorZoneResolver
 {
     public static Motor? DetermineMotor(Package package, IReadOnlyList<Motor> motors, Conveyor conveyor)
     {
-        if (package.PositionMeters < 0 || package.PositionMeters >= conveyor.LengthMeters) return null;
+        if (package.PositionMeters.Value < 0 || package.PositionMeters.Value >= conveyor.LengthMeters.Value) return null;
         return motors.FirstOrDefault(motor =>
-            package.PositionMeters >= motor.ZoneStartMeters &&
-            package.PositionMeters < motor.ZoneEndMeters);
+            package.PositionMeters.Value >= motor.ZoneStartMeters.Value &&
+            package.PositionMeters.Value < motor.ZoneEndMeters.Value);
     }
 }
 
@@ -55,17 +55,17 @@ public sealed class DeterministicSimulator
         var timestamp = _start + elapsed;
         var telemetry = new List<TelemetryPoint>
         {
-            new(timestamp, _conveyor.Id, "speed", frame.ConveyorSpeed)
+            new(timestamp, _conveyor.Id.Value, "speed", frame.ConveyorSpeed)
         };
-        telemetry.AddRange(frame.Packages.Select(item => new TelemetryPoint(timestamp, item.Id, "position", item.PositionMeters)));
+        telemetry.AddRange(frame.Packages.Select(item => new TelemetryPoint(timestamp, item.Id.Value, "position", item.PositionMeters.Value)));
         telemetry.AddRange(frame.MotorCurrents.Select(item => new TelemetryPoint(timestamp, item.Key, "current", item.Value)));
 
         var events = frame.Packages.SelectMany(package =>
         {
             var result = new List<BusinessEvent>();
-            if (elapsed <= TimeSpan.FromSeconds(1)) result.Add(new(timestamp, "PackageEntered", package.Id, _conveyor.Id));
-            if (package.PositionMeters >= _conveyor.LengthMeters) result.Add(new(timestamp, "PackageExited", package.Id, _conveyor.Id));
-            if (package.PositionMeters >= _conveyor.LengthMeters) result.Add(new(timestamp, "PackageLoaded", package.Id, _truck.Id));
+            if (elapsed <= TimeSpan.FromSeconds(1)) result.Add(new(timestamp, "PackageEntered", package.Id.Value, _conveyor.Id.Value));
+            if (package.PositionMeters.Value >= _conveyor.LengthMeters.Value) result.Add(new(timestamp, "PackageExited", package.Id.Value, _conveyor.Id.Value));
+            if (package.PositionMeters.Value >= _conveyor.LengthMeters.Value) result.Add(new(timestamp, "PackageLoaded", package.Id.Value, _truck.Id.Value));
             return result;
         }).ToArray();
 

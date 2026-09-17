@@ -141,7 +141,7 @@ public sealed class SimulationRuntime(
                     _pendingBusinessEvents.Clear();
 
                     if (snapshot.Packages.All(package =>
-                            package.PositionMeters >= snapshot.Conveyor.LengthMeters))
+                            package.PositionMeters.Value >= snapshot.Conveyor.LengthMeters.Value))
                         IsRunning = false;
                 }
             }

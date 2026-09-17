@@ -44,8 +44,23 @@ not the semantic data model.
 
 `Contracts/industrial.contract.yaml` defines Conveyor, Motor, Package, and
 Truck, together with Telemetry, BusinessEvent, Relationship, and Configuration
-messages. Exposed primitives become domain scalars. The Web application loads
-and compiles the contract at startup and validates payloads before Event Hub.
+messages. Exposed primitives become domain scalars.
+
+The repository template under `ops/config` is also a build input. The
+`Ontly.Generators` NuGet analyzer compiles it into C# records and scalar value
+objects on every build. `Motor`, `Conveyor`, `Package`, and `Truck` are therefore
+generated types rather than handwritten records. `Ontly.Domain` and
+`Ontly.CSharp` are consumed as NuGet packages, not source project references.
+
+At startup, the Web application loads the active external contract again and
+validates payloads before Event Hub. Runtime aggregates such as `TwinSnapshot`
+remain handwritten because they contain execution state and dictionaries that
+do not belong to the portable contract.
+
+The Fabric adapter unwraps Ontly scalar values into the existing flat event
+envelope. This boundary is intentional: generated domain types improve the
+model without changing property names, order, null behavior, or JSON primitive
+types already mapped in Fabric.
 
 Ontly and PySharp cooperate while remaining distinct:
 
