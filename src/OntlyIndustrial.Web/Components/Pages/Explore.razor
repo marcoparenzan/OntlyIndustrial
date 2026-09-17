@@ -1,0 +1,233 @@
+@page "/explore"
+@rendermode InteractiveServer
+@using System.Globalization
+@using OntlyIndustrial.Web.Exploration
+@inject IIndustrialExplorerService Explorer
+
+<PageTitle>Ontly Industrial · Explorer</PageTitle>
+
+<div class="explorer-app">
+    <header class="explorer-header">
+        <div>
+            <a class="back-link" href="/">← SIMULATOR</a>
+            <h1>INDUSTRIAL EXPLORER</h1>
+            <p>ONE QUESTION. EVERY PIECE OF EVIDENCE.</p>
+        </div>
+        <div class="header-question">
+            <span>QUESTION @(CurrentQuestion?.Number ?? "--")</span>
+            <strong>@(CurrentQuestion?.Prompt ?? "Scegli una domanda")</strong>
+        </div>
+    </header>
+
+    <section class="explorer-toolbar">
+        <label>
+            <span>QUESTION</span>
+            <select value="@SelectedQuestionId" @onchange="SelectQuestion" disabled="@IsBusy">
+                @foreach (var question in Explorer.Questions)
+                {
+                    <option value="@question.Id">@question.Number · @question.Prompt</option>
+                }
+            </select>
+        </label>
+        <label>
+            <span>SIMULATION RUN</span>
+            <select value="@SelectedRunId" @onchange="SelectRun" disabled="@IsBusy">
+                @foreach (var run in Runs)
+                {
+                    <option value="@run.RunId">@RunLabel(run)</option>
+                }
+            </select>
+        </label>
+        <label>
+            <span>TRUCK</span>
+            <select @bind="TruckId" disabled="@IsBusy">
+                <option value="T01">T01 · Loading truck</option>
+            </select>
+        </label>
+        <button class="ask-button" @onclick="Ask" disabled="@(IsBusy || string.IsNullOrWhiteSpace(SelectedRunId))">
+            @(IsBusy ? "ASKING…" : "ASK FABRIC")
+        </button>
+        <div class="connection-state @(Explorer.IsFabricConfigured ? "is-live" : null)">
+            <i></i>
+            <span>@(Explorer.IsFabricConfigured ? "EVENTHOUSE CONNECTED" : "PREVIEW MODE")</span>
+        </div>
+    </section>
+
+    @if (SelectedRun is not null)
+    {
+        <section class="run-context">
+            <div><span>LAST SAMPLE</span><strong>@SelectedRun.LastSeen.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss")</strong></div>
+            <div><span>RUN ID</span><strong>@SelectedRun.RunId</strong></div>
+            <div><span>SAMPLES</span><strong>@SelectedRun.Samples</strong></div>
+        </section>
+    }
+
+    @if (!Explorer.IsFabricConfigured)
+    {
+        <aside class="setup-note">
+            <strong>PREVIEW</strong>
+            <span>Aggiungi <code>Fabric:FabricQueryUri</code> e <code>Fabric:FabricDatabase</code> nella configurazione esterna per interrogare Eventhouse.</span>
+        </aside>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(Error))
+    {
+        <aside class="explorer-error"><strong>QUERY FAILED</strong><span>@Error</span></aside>
+    }
+
+    <main class="explorer-content">
+        <section class="answer-panel">
+            <div class="section-kicker">ANSWER</div>
+            @if (Answer is null)
+            {
+                <div class="empty-answer">Nessuna risposta disponibile per questa corsa.</div>
+            }
+            else
+            {
+                <div class="answer-lead">
+                    <div class="sprite-frame"><strong>@Answer.SubjectType</strong></div>
+                    <div>
+                        <span>@Answer.SubjectType</span>
+                        <strong>@Answer.SubjectId</strong>
+                        <p>@Answer.Narrative</p>
+                    </div>
+                </div>
+                <div class="answer-numbers">
+                    @foreach (var metric in Answer.Metrics)
+                    {
+                        <div><span>@metric.Label</span><strong>@metric.Value</strong><small>@metric.Note</small></div>
+                    }
+                </div>
+                <footer class="answer-source">
+                    <span>SOURCE · @Answer.Source</span>
+                    <span>RUN · @ShortRunId(Answer.RunId)</span>
+                    @if (Answer.ObservedAt is not null) { <span>AT · @Answer.ObservedAt.Value.ToLocalTime().ToString("dd/MM HH:mm:ss")</span> }
+                </footer>
+            }
+        </section>
+
+        <section class="evidence-panel evidence-count-@Evidence.Count">
+            <div class="section-kicker">HOW THE ANSWER WAS BUILT</div>
+            @foreach (var evidence in Evidence)
+            {
+                <article class="evidence-card">
+                    <header><span>@evidence.Kind</span><strong>@evidence.Label</strong></header>
+                    <div>@evidence.Value</div>
+                    <p>@evidence.Explanation</p>
+                    <footer>@evidence.Source</footer>
+                </article>
+            }
+        </section>
+
+        <section class="journey-panel">
+            <div class="section-kicker">ENTITY PATH</div>
+            <div class="entity-path">
+                @if (Answer is not null)
+                {
+                    @for (var index = 0; index < Answer.EntityPath.Count; index++)
+                    {
+                        if (index > 0) { <b>→</b> }
+                        <article><span>@((index + 1).ToString("00"))</span><strong>@Answer.EntityPath[index]</strong><small>ENTITY / CONTEXT</small></article>
+                    }
+                }
+            </div>
+            <p class="path-warning"><strong>GRAPH ≠ TIME.</strong> Il percorso descrive il contesto. RunId, posizione e timestamp determinano la correlazione osservata.</p>
+        </section>
+
+        <section class="roles-panel">
+            <div class="section-kicker">WHO ANSWERS WHAT?</div>
+            <div class="role-grid">
+                <article><strong>EVENTHOUSE</strong><span>Che cosa è accaduto?</span><p>RunId, Timestamp, misure ed eventi.</p></article>
+                <article><strong>ONTOLOGY</strong><span>Che cosa significa?</span><p>Entità, chiavi, proprietà e verbi.</p></article>
+                <article><strong>GRAPH</strong><span>Come è collegato?</span><p>Topologia, dipendenze e percorsi.</p></article>
+                <article><strong>DIGITAL TWIN</strong><span>Qual è lo stato?</span><p>Istanze, serie e relazioni operative.</p></article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="explorer-footer">
+        <span>ONTLY INDUSTRIAL · EVENTHOUSE · ONTOLOGY · GRAPH · DIGITAL TWIN</span>
+        <strong>OBSERVED ≠ CORRELATED ≠ ESTIMATED</strong>
+    </footer>
+</div>
+
+@code {
+    private IReadOnlyList<ExplorerRun> Runs = [];
+    private ExplorerAnswer? Answer;
+    private string SelectedQuestionId = "package-impact";
+    private string SelectedRunId = string.Empty;
+    private string TruckId = "T01";
+    private string? Error;
+    private bool IsBusy;
+
+    private ExplorerQuestion? CurrentQuestion =>
+        Explorer.Questions.FirstOrDefault(question => question.Id == SelectedQuestionId);
+
+    private ExplorerRun? SelectedRun =>
+        Runs.FirstOrDefault(run => run.RunId == SelectedRunId);
+
+    private IReadOnlyList<ExplorerEvidence> Evidence => Answer?.Evidence ?? [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadRuns();
+    }
+
+    private async Task LoadRuns()
+    {
+        IsBusy = true;
+        Error = null;
+        try
+        {
+            Runs = await Explorer.GetRunsAsync();
+            SelectedRunId = Runs.FirstOrDefault()?.RunId ?? string.Empty;
+            if (!string.IsNullOrWhiteSpace(SelectedRunId))
+                Answer = await Explorer.AskAsync(SelectedQuestionId, SelectedRunId, TruckId);
+        }
+        catch (Exception exception)
+        {
+            Error = exception.Message;
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    private async Task SelectRun(ChangeEventArgs args)
+    {
+        SelectedRunId = Convert.ToString(args.Value, CultureInfo.InvariantCulture) ?? string.Empty;
+        await Ask();
+    }
+
+    private async Task SelectQuestion(ChangeEventArgs args)
+    {
+        SelectedQuestionId = Convert.ToString(args.Value, CultureInfo.InvariantCulture) ?? "package-impact";
+        await Ask();
+    }
+
+    private async Task Ask()
+    {
+        IsBusy = true;
+        Error = null;
+        try
+        {
+            Answer = await Explorer.AskAsync(SelectedQuestionId, SelectedRunId, TruckId);
+        }
+        catch (Exception exception)
+        {
+            Answer = null;
+            Error = exception.Message;
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    private static string RunLabel(ExplorerRun run) =>
+        $"{run.LastSeen.ToLocalTime():dd/MM/yyyy HH:mm:ss} · {ShortRunId(run.RunId)} · {run.Samples} samples";
+
+    private static string ShortRunId(string runId) =>
+        runId.Length > 18 ? $"…{runId[^18..]}" : runId;
+}

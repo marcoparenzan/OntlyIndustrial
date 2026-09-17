@@ -1,0 +1,37 @@
+{
+  "name": "OntlyIndustrialEventstreamContract",
+  "version": "1.1",
+  "source": "Azure Event Hubs",
+  "notes": "Configuration blueprint. IncludeNullFields is enabled initially so every message exposes the complete envelope for Eventstream schema inference.",
+  "routing": [
+    { "when": "MessageType == 'Configuration'", "destination": "ConfigurationMessages" },
+    { "when": "MessageType == 'Telemetry'", "destination": "Telemetry" },
+    { "when": "MessageType == 'BusinessEvent'", "destination": "BusinessEvents" }
+  ],
+  "runtimeContract": {
+    "required": ["MessageType", "RunId", "Timestamp"],
+    "metrics": ["current", "speed", "position"],
+    "eventTypes": ["PackageEntered", "PackageExited", "PackageLoaded"],
+    "entities": ["C01", "M01", "M02", "P001", "P002", "P003", "P004", "T01"]
+  },
+  "fields": {
+    "MessageType": "string",
+    "SchemaVersion": "string",
+    "RunId": "string",
+    "Timestamp": "datetime",
+    "EntityId": "string",
+    "Metric": "string",
+    "Value": "real",
+    "EventType": "string",
+    "SubjectId": "string",
+    "TargetId": "string",
+    "PackageId": "string",
+    "WeightKg": "real",
+    "PositionMeters": "real",
+    "CurrentAmps": "real",
+    "SpeedMetersPerSecond": "real",
+    "MotorId": "string",
+    "ConveyorId": "string",
+    "TruckId": "string"
+  }
+}

@@ -1,0 +1,101 @@
+@page "/chat"
+@rendermode InteractiveServer
+@using OntlyIndustrial.Web.Exploration
+@inject IIndustrialExplorerService Explorer
+@inject IndustrialChatService ChatService
+
+<PageTitle>Ontly Industrial · Ask Ralf</PageTitle>
+
+<div class="chat-shell">
+    <header>
+        <div><a href="/explore">← EXPLORER</a><span>SIMULAZIONE INDUSTRIALE</span></div>
+        <h1>ASK RALF</h1>
+        <p>UNA DOMANDA NATURALE. UNA RISPOSTA TRACCIABILE.</p>
+    </header>
+
+    <section class="chat-context">
+        <label><span>SIMULATION RUN</span>
+            <select @bind="RunId" disabled="@Busy">
+                @foreach (var run in Runs)
+                {
+                    <option value="@run.RunId">@run.LastSeen.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss") · @run.RunId · @run.Samples samples</option>
+                }
+            </select>
+        </label>
+        <label><span>TRUCK</span><select @bind="TruckId" disabled="@Busy"><option>T01</option></select></label>
+        <div class="ralf-state"><i></i>@(ChatService.IsAiConfigured ? "RALF CONNECTED" : "DETERMINISTIC FALLBACK")</div>
+    </section>
+
+    <main>
+        <section class="conversation">
+            @if (Messages.Count == 0)
+            {
+                <div class="welcome">
+                    <strong>Che cosa vuoi sapere da questa simulazione?</strong>
+                    <p>Prova: “Quale package ha inciso di più?”, “Qual è stato il picco del motore?” oppure “Che cosa è finito sul camion?”.</p>
+                </div>
+            }
+            @foreach (var message in Messages)
+            {
+                <article class="message @message.Role.ToLowerInvariant()">
+                    <span>@message.Role</span><p>@message.Text</p>
+                </article>
+            }
+        </section>
+
+        @if (LastReply?.Evidence is { } answer)
+        {
+            <aside class="evidence">
+                <header><span>EVIDENCE</span><strong>@answer.SubjectId</strong></header>
+                <p>@answer.Narrative</p>
+                @foreach (var item in answer.Evidence)
+                {
+                    <article><span>@item.Kind</span><strong>@item.Value</strong><small>@item.Source</small></article>
+                }
+                <footer>RUN · @answer.RunId<br />QUESTION · @LastReply.QuestionId<br />MODEL · @LastReply.ModelId</footer>
+            </aside>
+        }
+    </main>
+
+    <form @onsubmit="Send" @onsubmit:preventDefault>
+        <textarea @bind="Input" placeholder="Scrivi una domanda sulla simulazione…" disabled="@Busy"></textarea>
+        <button type="submit" disabled="@(Busy || string.IsNullOrWhiteSpace(Input) || string.IsNullOrWhiteSpace(RunId))">@(Busy ? "THINKING…" : "ASK")</button>
+    </form>
+</div>
+
+@code {
+    private readonly List<ChatLine> Messages = [];
+    private IReadOnlyList<ExplorerRun> Runs = [];
+    private IndustrialChatReply? LastReply;
+    private string RunId = string.Empty;
+    private string TruckId = "T01";
+    private string Input = string.Empty;
+    private bool Busy;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Runs = await Explorer.GetRunsAsync();
+        RunId = Runs.FirstOrDefault()?.RunId ?? string.Empty;
+    }
+
+    private async Task Send()
+    {
+        var question = Input.Trim();
+        if (question.Length == 0) return;
+        Messages.Add(new("YOU", question));
+        Input = string.Empty;
+        Busy = true;
+        try
+        {
+            LastReply = await ChatService.AskAsync(question, RunId, TruckId);
+            Messages.Add(new("RALF", LastReply.Text));
+        }
+        catch (Exception exception)
+        {
+            Messages.Add(new("SYSTEM", exception.Message));
+        }
+        finally { Busy = false; }
+    }
+
+    private sealed record ChatLine(string Role, string Text);
+}

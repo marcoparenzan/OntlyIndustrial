@@ -1,0 +1,38 @@
+// OntlyIndustrial / 04 / Guided KQL demo
+// Environment: OntlyIndustrial KQL database.
+// Dependency: scripts 01 and 02, plus one completed simulator run.
+// Run every numbered block independently while presenting.
+
+// 1. Select the newest run. Show this value first to make repeatability visible.
+print RunId=LatestSimulationRun()
+
+// 2. Current operational state of all physical entities.
+let runId = LatestSimulationRun();
+union
+    (MotorTelemetryView(runId) | summarize arg_max(Timestamp, *) by EntityId=MotorId | project EntityType='Motor', EntityId, Timestamp, Value=CurrentAmps, Unit='A'),
+    (ConveyorTelemetryView(runId) | summarize arg_max(Timestamp, *) by EntityId=ConveyorId | project EntityType='Conveyor', EntityId, Timestamp, Value=SpeedMetersPerSecond, Unit='m/s'),
+    (PackageTelemetryView(runId) | summarize arg_max(Timestamp, *) by EntityId=PackageId | project EntityType='Package', EntityId, Timestamp, Value=PositionMeters, Unit='m')
+| order by EntityType asc, EntityId asc
+
+// 3. Fabric infers a time-dependent Package-to-Motor relationship.
+let runId = LatestSimulationRun();
+PackageMotorSamples(runId)
+| order by Timestamp asc, PackageId asc
+
+// 4. Business events become a lifecycle and the loadedOn relationship.
+let runId = LatestSimulationRun();
+PackageJourney(runId)
+| order by PackageId asc
+
+// 5. Session question: which loaded package has the largest estimated current
+// contribution, and in which motor zone was its observed peak recorded?
+let runId = LatestSimulationRun();
+PackageImpactByTruck('T01', runId)
+
+// 6. One concise answer for a dashboard or Fabric IQ agent.
+let runId = LatestSimulationRun();
+PackageImpactByTruck('T01', runId)
+| sort by EstimatedContributionAmps desc, PeakCurrentAmps desc
+| take 1
+| project PackageId, WeightKg, EstimatedContributionAmps, MotorId,
+    PeakCurrentAmps, PositionAtPeakMeters, PeakAt, LoadedAt

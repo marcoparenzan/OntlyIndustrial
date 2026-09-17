@@ -1,0 +1,168 @@
+// OntlyIndustrial / 01 / Eventhouse schema and projections
+// Environment: OntlyIndustrial KQL database.
+// Run before: publishing Eventstream and starting a simulation run.
+// Source of truth: IndustrialScenario and FabricEventPublisher in src/.
+// Idempotence: create-merge preserves existing tables and adds missing columns.
+
+// This wrapper lets Fabric execute the entire file in one Run operation.
+.execute database script with (ContinueOnErrors=false) <|
+
+// -----------------------------------------------------------------------------
+// RAW TABLES
+// Eventstream routes each JSON record by MessageType. RunId keeps repeated demo
+// executions separate without deleting historical data.
+// -----------------------------------------------------------------------------
+
+.create-merge table Telemetry (
+    RunId:string,
+    Timestamp:datetime,
+    EntityId:string,
+    Metric:string,
+    Value:real
+)
+
+.create-merge table BusinessEvents (
+    RunId:string,
+    Timestamp:datetime,
+    EventType:string,
+    SubjectId:string,
+    TargetId:string
+)
+
+// ConfigurationMessages receives the full-field contract probe from the Web UI.
+// It validates types and routing but does not represent operational state.
+.create-merge table ConfigurationMessages (
+    MessageType:string,
+    SchemaVersion:string,
+    RunId:string,
+    Timestamp:datetime,
+    EntityId:string,
+    Metric:string,
+    Value:real,
+    EventType:string,
+    SubjectId:string,
+    TargetId:string,
+    PackageId:string,
+    WeightKg:real,
+    PositionMeters:real,
+    CurrentAmps:real,
+    SpeedMetersPerSecond:real,
+    MotorId:string,
+    ConveyorId:string,
+    TruckId:string
+)
+
+// -----------------------------------------------------------------------------
+// JSON INGESTION MAPPINGS
+// Extra JSON properties are ignored by the narrow operational mappings.
+// -----------------------------------------------------------------------------
+
+.create-or-alter table Telemetry ingestion json mapping 'TelemetryJsonMapping'
+```[
+  {"column":"RunId","path":"$.RunId","datatype":"string"},
+  {"column":"Timestamp","path":"$.Timestamp","datatype":"datetime"},
+  {"column":"EntityId","path":"$.EntityId","datatype":"string"},
+  {"column":"Metric","path":"$.Metric","datatype":"string"},
+  {"column":"Value","path":"$.Value","datatype":"real"}
+]```
+
+.create-or-alter table BusinessEvents ingestion json mapping 'BusinessEventsJsonMapping'
+```[
+  {"column":"RunId","path":"$.RunId","datatype":"string"},
+  {"column":"Timestamp","path":"$.Timestamp","datatype":"datetime"},
+  {"column":"EventType","path":"$.EventType","datatype":"string"},
+  {"column":"SubjectId","path":"$.SubjectId","datatype":"string"},
+  {"column":"TargetId","path":"$.TargetId","datatype":"string"}
+]```
+
+.create-or-alter table ConfigurationMessages ingestion json mapping 'ConfigurationMessagesJsonMapping'
+```[
+  {"column":"MessageType","path":"$.MessageType","datatype":"string"},
+  {"column":"SchemaVersion","path":"$.SchemaVersion","datatype":"string"},
+  {"column":"RunId","path":"$.RunId","datatype":"string"},
+  {"column":"Timestamp","path":"$.Timestamp","datatype":"datetime"},
+  {"column":"EntityId","path":"$.EntityId","datatype":"string"},
+  {"column":"Metric","path":"$.Metric","datatype":"string"},
+  {"column":"Value","path":"$.Value","datatype":"real"},
+  {"column":"EventType","path":"$.EventType","datatype":"string"},
+  {"column":"SubjectId","path":"$.SubjectId","datatype":"string"},
+  {"column":"TargetId","path":"$.TargetId","datatype":"string"},
+  {"column":"PackageId","path":"$.PackageId","datatype":"string"},
+  {"column":"WeightKg","path":"$.WeightKg","datatype":"real"},
+  {"column":"PositionMeters","path":"$.PositionMeters","datatype":"real"},
+  {"column":"CurrentAmps","path":"$.CurrentAmps","datatype":"real"},
+  {"column":"SpeedMetersPerSecond","path":"$.SpeedMetersPerSecond","datatype":"real"},
+  {"column":"MotorId","path":"$.MotorId","datatype":"string"},
+  {"column":"ConveyorId","path":"$.ConveyorId","datatype":"string"},
+  {"column":"TruckId","path":"$.TruckId","datatype":"string"}
+]```
+
+// -----------------------------------------------------------------------------
+// TYPED TABLES
+// These tables expose stable, ontology-friendly column names. They become the
+// Eventhouse sources for OneLake shortcuts in OntlyIndustrialLakehouse.
+// -----------------------------------------------------------------------------
+
+.create-merge table MotorTelemetry (RunId:string, Timestamp:datetime, MotorId:string, CurrentAmps:real)
+.create-merge table ConveyorTelemetry (RunId:string, Timestamp:datetime, ConveyorId:string, SpeedMetersPerSecond:real)
+.create-merge table PackageTelemetry (RunId:string, Timestamp:datetime, PackageId:string, PositionMeters:real)
+.create-merge table PackageConveyorEvents (RunId:string, Timestamp:datetime, EventType:string, PackageId:string, ConveyorId:string)
+.create-merge table PackageTruckEvents (RunId:string, Timestamp:datetime, EventType:string, PackageId:string, TruckId:string)
+
+// -----------------------------------------------------------------------------
+// UPDATE-POLICY PROJECTIONS
+// Each function receives only the newly ingested extent from its source table.
+// -----------------------------------------------------------------------------
+
+.create-or-alter function with (folder='OntlyIndustrial/Projections', docstring='Projects motor current telemetry', skipvalidation=true)
+projectMotorTelemetry() {
+    Telemetry
+    | where Metric == 'current'
+    | project RunId, Timestamp, MotorId=EntityId, CurrentAmps=Value
+}
+
+.create-or-alter function with (folder='OntlyIndustrial/Projections', docstring='Projects conveyor speed telemetry', skipvalidation=true)
+projectConveyorTelemetry() {
+    Telemetry
+    | where Metric == 'speed'
+    | project RunId, Timestamp, ConveyorId=EntityId, SpeedMetersPerSecond=Value
+}
+
+.create-or-alter function with (folder='OntlyIndustrial/Projections', docstring='Projects package position telemetry', skipvalidation=true)
+projectPackageTelemetry() {
+    Telemetry
+    | where Metric == 'position'
+    | project RunId, Timestamp, PackageId=EntityId, PositionMeters=Value
+}
+
+.create-or-alter function with (folder='OntlyIndustrial/Projections', docstring='Projects package and conveyor lifecycle events', skipvalidation=true)
+projectPackageConveyorEvents() {
+    BusinessEvents
+    | where EventType in ('PackageEntered', 'PackageExited')
+    | project RunId, Timestamp, EventType, PackageId=SubjectId, ConveyorId=TargetId
+}
+
+.create-or-alter function with (folder='OntlyIndustrial/Projections', docstring='Projects package loading events', skipvalidation=true)
+projectPackageTruckEvents() {
+    BusinessEvents
+    | where EventType == 'PackageLoaded'
+    | project RunId, Timestamp, EventType, PackageId=SubjectId, TruckId=TargetId
+}
+
+.alter table MotorTelemetry policy update ```[{"IsEnabled":true,"Source":"Telemetry","Query":"projectMotorTelemetry","IsTransactional":false,"PropagateIngestionProperties":true}]```
+.alter table ConveyorTelemetry policy update ```[{"IsEnabled":true,"Source":"Telemetry","Query":"projectConveyorTelemetry","IsTransactional":false,"PropagateIngestionProperties":true}]```
+.alter table PackageTelemetry policy update ```[{"IsEnabled":true,"Source":"Telemetry","Query":"projectPackageTelemetry","IsTransactional":false,"PropagateIngestionProperties":true}]```
+.alter table PackageConveyorEvents policy update ```[{"IsEnabled":true,"Source":"BusinessEvents","Query":"projectPackageConveyorEvents","IsTransactional":false,"PropagateIngestionProperties":true}]```
+.alter table PackageTruckEvents policy update ```[{"IsEnabled":true,"Source":"BusinessEvents","Query":"projectPackageTruckEvents","IsTransactional":false,"PropagateIngestionProperties":true}]```
+
+// -----------------------------------------------------------------------------
+// ONELAKE AVAILABILITY
+// After these commands, create five Lakehouse shortcuts with the same names.
+// Five-minute latency is suitable for a guided demo, not a hard SLA.
+// -----------------------------------------------------------------------------
+
+.alter-merge table MotorTelemetry policy mirroring dataformat=parquet with (IsEnabled=true, TargetLatencyInMinutes=5)
+.alter-merge table ConveyorTelemetry policy mirroring dataformat=parquet with (IsEnabled=true, TargetLatencyInMinutes=5)
+.alter-merge table PackageTelemetry policy mirroring dataformat=parquet with (IsEnabled=true, TargetLatencyInMinutes=5)
+.alter-merge table PackageConveyorEvents policy mirroring dataformat=parquet with (IsEnabled=true, TargetLatencyInMinutes=5)
+.alter-merge table PackageTruckEvents policy mirroring dataformat=parquet with (IsEnabled=true, TargetLatencyInMinutes=5)

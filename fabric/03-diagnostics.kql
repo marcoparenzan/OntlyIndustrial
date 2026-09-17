@@ -1,0 +1,56 @@
+// OntlyIndustrial / 03 / Operational diagnostics
+// Environment: OntlyIndustrial KQL database.
+// Run each block independently after one complete simulation run.
+
+// 1. The configuration probe should expose all contract fields and SchemaVersion.
+ConfigurationMessages
+| top 10 by Timestamp desc
+
+// 2. Discover the run used by the following checks.
+Telemetry
+| where Timestamp >= ago(24h)
+| summarize LastRecord=max(Timestamp) by RunId
+| top 10 by LastRecord desc
+
+// 3. Expected telemetry per tick: 2 current, 1 speed and 4 position rows.
+let runId = LatestSimulationRun();
+Telemetry
+| where RunId == runId
+| summarize Samples=count(), FirstSeen=min(Timestamp), LastSeen=max(Timestamp) by EntityId, Metric
+| order by Metric asc, EntityId asc
+
+// 4. A complete run contains exactly one of each lifecycle event per package.
+let runId = LatestSimulationRun();
+BusinessEvents
+| where RunId == runId
+| summarize Copies=count(), FirstSeen=min(Timestamp), LastSeen=max(Timestamp) by EventType, SubjectId, TargetId
+| order by EventType asc, SubjectId asc
+
+// 5. Typed tables prove that all five update policies are active.
+let runId = LatestSimulationRun();
+union withsource=ProjectionTable
+    (MotorTelemetry | where RunId == runId | summarize Rows=count(), LastSeen=max(Timestamp)),
+    (ConveyorTelemetry | where RunId == runId | summarize Rows=count(), LastSeen=max(Timestamp)),
+    (PackageTelemetry | where RunId == runId | summarize Rows=count(), LastSeen=max(Timestamp)),
+    (PackageConveyorEvents | where RunId == runId | summarize Rows=count(), LastSeen=max(Timestamp)),
+    (PackageTruckEvents | where RunId == runId | summarize Rows=count(), LastSeen=max(Timestamp))
+
+// 6. Contract violations. Expected result: zero rows.
+let runId = LatestSimulationRun();
+Telemetry
+| where RunId == runId
+| where Metric !in ('current', 'speed', 'position')
+    or (Metric == 'current' and EntityId !in ('M01', 'M02'))
+    or (Metric == 'speed' and EntityId != 'C01')
+    or (Metric == 'position' and EntityId !in ('P001', 'P002', 'P003', 'P004'))
+
+// 7. Invalid or repeated lifecycle events. Expected result: zero rows.
+let runId = LatestSimulationRun();
+BusinessEvents
+| where RunId == runId
+| summarize Copies=count() by RunId, EventType, SubjectId, TargetId
+| where EventType !in ('PackageEntered', 'PackageExited', 'PackageLoaded')
+    or SubjectId !in ('P001', 'P002', 'P003', 'P004')
+    or (EventType in ('PackageEntered', 'PackageExited') and TargetId != 'C01')
+    or (EventType == 'PackageLoaded' and TargetId != 'T01')
+    or Copies != 1

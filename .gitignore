@@ -1,0 +1,11 @@
+.vs/
+**/bin/
+**/obj/
+.deck-build/
+.codex-finalizer/
+
+# Local credentials and developer overrides
+src/OntlyIndustrial.Web/appsettings.Development.json
+
+# Keep the final session deck, ignore Office temporary files
+~$*.pptx

@@ -1,0 +1,361 @@
+{"kind":"deck","id":"pr/fnsk2k","name":"Deck"}
+{"kind":"layout","layoutId":"/ppt/slideMasters/slideMaster1.xml","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout1.xml","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/y90nupkv","slide":1,"title":"OntlyIndustrial","textShapes":4}
+{"kind":"shape","id":"sh/547294r6","slide":1,"bbox":[0,0,575,720]}
+{"kind":"shape","id":"sh/k3yl0zql","slide":1,"bbox":[60,115,8,350]}
+{"kind":"textbox","id":"sh/7qp4be9c","slide":1,"text":"OntlyIndustrial","textPreview":"OntlyIndustrial","textChars":15,"textLines":1,"bbox":[100,120,430,75]}
+{"kind":"textbox","id":"sh/65g3298r","slide":1,"text":"Dal segnale al contesto operativo","textPreview":"Dal segnale al contesto operativo","textChars":33,"textLines":1,"bbox":[102,210,400,80]}
+{"kind":"textbox","id":"sh/ts7md4r2","slide":1,"text":"Real-Time Intelligence\nDigital Twin Builder\nOntology, Graph e Fabric IQ","textPreview":"Real-Time Intelligence | Digital Twin Builder | Ontology, Graph e Fabric IQ","textChars":71,"textLines":3,"bbox":[102,330,390,140]}
+{"kind":"textbox","id":"sh/sryl4zqx","slide":1,"text":"Sessione e demo","textPreview":"Sessione e demo","textChars":15,"textLines":1,"bbox":[102,620,250,28]}
+{"kind":"image","id":"im/6lgjadw3","slide":1,"name":"","bbox":[0,0,1280,720]}
+{"kind":"notes","id":"nt/y90nupkv","slide":1,"text":"Apertura: il simulatore conosce l'intero scenario, ma pubblica solo i fatti che un impianto reale potrebbe esporre. La sessione segue quei fatti fino a una risposta operativa. L'immagine di copertina e una visualizzazione generata per questa presentazione."}
+{"kind":"slide","id":"sl/hwbqtkby","slide":2,"title":"02","textShapes":9}
+{"kind":"shape","id":"sh/mtwrmxg7","slide":2,"bbox":[0,0,18,720]}
+{"kind":"textbox","id":"sh/9072xkry","slide":2,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[58,42,74,34]}
+{"kind":"textbox","id":"sh/ozy1ofad","slide":2,"text":"La domanda operativa","textPreview":"La domanda operativa","textChars":20,"textLines":1,"bbox":[58,76,1120,58]}
+{"kind":"textbox","id":"sh/b29kza94","slide":2,"text":"La risposta non esiste in un singolo payload","textPreview":"La risposta non esiste in un singolo payload","textChars":44,"textLines":1,"bbox":[60,136,1100,34]}
+{"kind":"textbox","id":"sh/a10jqpsj","slide":2,"text":"ONTLYINDUSTRIAL","textPreview":"ONTLYINDUSTRIAL","textChars":15,"textLines":1,"bbox":[58,680,250,22]}
+{"kind":"textbox","id":"sh/x4r21kru","slide":2,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[1190,680,30,22]}
+{"kind":"textbox","id":"sh/w3i1sfa9","slide":2,"text":"Quale package caricato su T01 ha il contributo stimato maggiore alla corrente?","textPreview":"Quale package caricato su T01 ha il contributo stimato maggiore alla corrente?","textChars":78,"textLines":1,"bbox":[80,205,760,190]}
+{"kind":"shape","id":"sh/r65knqtk","slide":2,"bbox":[80,430,760,4]}
+{"kind":"textbox","id":"sh/q5wjelsz","slide":2,"text":"Il producer conosce posizione, corrente ed eventi. Fabric collega tempo, topologia e master data.","textPreview":"Il producer conosce posizione, corrente ed eventi. Fabric collega tempo, topologia e master data.","textChars":97,"textLines":1,"bbox":[80,465,760,90]}
+{"kind":"textbox","id":"sh/ove9o7yd","slide":2,"text":"NESSUN CAMPO\nPACKAGE-MOTOR","textPreview":"NESSUN CAMPO | PACKAGE-MOTOR","textChars":26,"textLines":2,"bbox":[930,240,245,120]}
+{"kind":"textbox","id":"sh/9wnqhczy","slide":2,"text":"La relazione cambia mentre il package attraversa le due zone.","textPreview":"La relazione cambia mentre il package attraversa le due zone.","textChars":61,"textLines":1,"bbox":[920,400,270,100]}
+{"kind":"notes","id":"nt/hwbqtkby","slide":2,"text":"Presentare la domanda senza mostrare ancora l'architettura. Distinguere fin dall'inizio il segnale totale osservato dal contributo stimato con la regola fisica del simulatore."}
+{"kind":"slide","id":"sl/ofy9wn61","slide":3,"title":"03","textShapes":12}
+{"kind":"shape","id":"sh/x8nml0ra","slide":3,"bbox":[0,0,18,720]}
+{"kind":"textbox","id":"sh/cza94vmx","slide":3,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[58,42,74,34]}
+{"kind":"textbox","id":"sh/d0jax03i","slide":3,"text":"Scenario e HMI","textPreview":"Scenario e HMI","textChars":14,"textLines":1,"bbox":[58,76,1120,58]}
+{"kind":"textbox","id":"sh/298ryl4v","slide":3,"text":"Due oggetti esterni, un solo processo per la demo","textPreview":"Due oggetti esterni, un solo processo per la demo","textChars":49,"textLines":1,"bbox":[60,136,1100,34]}
+{"kind":"textbox","id":"sh/3ah8rqlg","slide":3,"text":"ONTLYINDUSTRIAL","textPreview":"ONTLYINDUSTRIAL","textChars":15,"textLines":1,"bbox":[58,680,250,22]}
+{"kind":"textbox","id":"sh/obq90bml","slide":3,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[1190,680,30,22]}
+{"kind":"shape","id":"sh/pcjqtg36","slide":3,"bbox":[85,195,500,370]}
+{"kind":"textbox","id":"sh/m5cra54z","slide":3,"text":"IndustrialScenario","textPreview":"IndustrialScenario","textChars":18,"textLines":1,"bbox":[120,225,430,44]}
+{"kind":"textbox","id":"sh/n6ls3alk","slide":3,"text":"simulator.yaml\n\nC01 · M01 · M02 · P001–P004 · T01\nrelazioni e parametri fisici","textPreview":"simulator.yaml |  | C01 · M01 · M02 · P001–P004 · T01 | relazioni e parametri fisici","textChars":78,"textLines":4,"bbox":[125,300,420,145]}
+{"kind":"textbox","id":"sh/n2l4fq98","slide":3,"text":"behavior.csx\ncontext: dominio + tempo","textPreview":"behavior.csx | context: dominio + tempo","textChars":37,"textLines":2,"bbox":[150,475,370,60]}
+{"kind":"shape","id":"sh/m1c3mlsn","slide":3,"bbox":[695,195,500,370]}
+{"kind":"textbox","id":"sh/943mhgre","slide":3,"text":"HmiLayout","textPreview":"HmiLayout","textChars":9,"textLines":1,"bbox":[730,225,430,44]}
+{"kind":"textbox","id":"sh/83ulovat","slide":3,"text":"layout.yaml\n\nscene · panel · visual · asset\nboundary · anchor · sprite · movimenti","textPreview":"layout.yaml |  | scene · panel · visual · asset | boundary · anchor · sprite · movimenti","textChars":82,"textLines":4,"bbox":[735,300,420,145]}
+{"kind":"textbox","id":"sh/v6l4jq94","slide":3,"text":"layout.csx\ncontext: snapshot + visual","textPreview":"layout.csx | context: snapshot + visual","textChars":37,"textLines":2,"bbox":[760,475,370,60]}
+{"kind":"textbox","id":"sh/a5c3ql8z","slide":3,"text":"Gli ID delle entità sono il solo contratto condiviso","textPreview":"Gli ID delle entità sono il solo contratto condiviso","textChars":52,"textLines":1,"bbox":[315,610,650,42]}
+{"kind":"notes","id":"nt/ofy9wn61","slide":3,"text":"Separare il mondo industriale dalla sua rappresentazione. YAML, script e asset vivono in D:\\Configuration\\ontlyindustrial. Oggi i due oggetti vengono caricati dallo stesso Web. In seguito il simulatore può diventare un worker senza cambiare la HMI."}
+{"kind":"slide","id":"sl/jyx0ra1s","slide":4,"title":"04","textShapes":12}
+{"kind":"shape","id":"sh/p0batw72","slide":4,"bbox":[0,0,18,720]}
+{"kind":"textbox","id":"sh/1cj2d8b6","slide":4,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[58,42,74,34]}
+{"kind":"textbox","id":"sh/0ba143al","slide":4,"text":"Il contratto minimale","textPreview":"Il contratto minimale","textChars":21,"textLines":1,"bbox":[58,76,1120,58]}
+{"kind":"textbox","id":"sh/rm1k7yt4","slide":4,"text":"Tre tipi di messaggio con responsabilità distinte","textPreview":"Tre tipi di messaggio con responsabilità distinte","textChars":49,"textLines":1,"bbox":[60,136,1100,34]}
+{"kind":"textbox","id":"sh/ql8jytsj","slide":4,"text":"ONTLYINDUSTRIAL","textPreview":"ONTLYINDUSTRIAL","textChars":15,"textLines":1,"bbox":[58,680,250,22]}
+{"kind":"textbox","id":"sh/doj29oba","slide":4,"text":"4","textPreview":"4","textChars":1,"textLines":1,"bbox":[1190,680,30,22]}
+{"kind":"shape","id":"sh/sna103ap","slide":4,"bbox":[80,205,320,360]}
+{"kind":"textbox","id":"sh/3ihk3et8","slide":4,"text":"Configuration","textPreview":"Configuration","textChars":13,"textLines":1,"bbox":[104,232,272,48]}
+{"kind":"shape","id":"sh/ih8ju9sn","slide":4,"bbox":[115,300,250,3]}
+{"kind":"textbox","id":"sh/kbm987y5","slide":4,"text":"SchemaVersion 1.1\nEnvelope completo\nVerifica contratto e routing","textPreview":"SchemaVersion 1.1 | Envelope completo | Verifica contratto e routing","textChars":64,"textLines":3,"bbox":[115,333,250,170]}
+{"kind":"shape","id":"sh/5cva1cfq","slide":4,"bbox":[455,205,320,360]}
+{"kind":"textbox","id":"sh/i94r6xgz","slide":4,"text":"Telemetry","textPreview":"Telemetry","textChars":9,"textLines":1,"bbox":[479,232,272,48]}
+{"kind":"shape","id":"sh/jadsz2xk","slide":4,"bbox":[490,300,250,3]}
+{"kind":"textbox","id":"sh/w72947yt","slide":4,"text":"EntityId · Metric · Value\nCampi non pertinenti a null\ncurrent · speed · position","textPreview":"EntityId · Metric · Value | Campi non pertinenti a null | current · speed · position","textChars":80,"textLines":3,"bbox":[490,333,250,170]}
+{"kind":"shape","id":"sh/x8vaxsfe","slide":4,"bbox":[830,205,320,360]}
+{"kind":"textbox","id":"sh/a5kr2xg3","slide":4,"text":"BusinessEvent","textPreview":"BusinessEvent","textChars":13,"textLines":1,"bbox":[854,232,272,48]}
+{"kind":"shape","id":"sh/v6tsv2xo","slide":4,"bbox":[865,300,250,3]}
+{"kind":"textbox","id":"sh/g36tgryd","slide":4,"text":"EventType · SubjectId · TargetId\nCampi non pertinenti a null\nentered · exited · loaded","textPreview":"EventType · SubjectId · TargetId | Campi non pertinenti a null | entered · exited · loaded","textChars":86,"textLines":3,"bbox":[865,333,250,170]}
+{"kind":"textbox","id":"sh/h4fa9wfy","slide":4,"text":"RunId · Timestamp · IncludeNullFields=true · configurazione Fabric esterna","textPreview":"RunId · Timestamp · IncludeNullFields=true · configurazione Fabric esterna","textChars":74,"textLines":1,"bbox":[165,602,950,40]}
+{"kind":"notes","id":"nt/jyx0ra1s","slide":4,"text":"Il producer usa un solo envelope. IncludeNullFields=true stabilizza l'inferenza dello schema. Endpoint e credenziali Fabric vengono caricati da D:\\Configuration\\ontlyindustrial\\appsettings.json e non risiedono nel progetto Web."}
+{"kind":"slide","id":"sl/i107q5of","slide":5,"title":"05","textShapes":16}
+{"kind":"shape","id":"sh/2h0ni107","slide":5,"bbox":[0,0,18,720]}
+{"kind":"textbox","id":"sh/dgbulwnm","slide":5,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[58,42,74,34]}
+{"kind":"textbox","id":"sh/cf2tcr61","slide":5,"text":"HMI a scene","textPreview":"HMI a scene","textChars":11,"textLines":1,"bbox":[58,76,1120,58]}
+{"kind":"textbox","id":"sh/z2tcnm5s","slide":5,"text":"Layout e asset vivono nella configurazione esterna","textPreview":"Layout e asset vivono nella configurazione esterna","textChars":50,"textLines":1,"bbox":[60,136,1100,34]}
+{"kind":"textbox","id":"sh/yhkbe1o7","slide":5,"text":"ONTLYINDUSTRIAL","textPreview":"ONTLYINDUSTRIAL","textChars":15,"textLines":1,"bbox":[58,680,250,22]}
+{"kind":"textbox","id":"sh/l4bupwny","slide":5,"text":"5","textPreview":"5","textChars":1,"textLines":1,"bbox":[1190,680,30,22]}
+{"kind":"shape","id":"sh/032tgr6d","slide":5,"bbox":[90,240,210,105]}
+{"kind":"textbox","id":"sh/n6dcr65o","slide":5,"text":"layout.yaml","textPreview":"layout.yaml","textChars":11,"textLines":1,"bbox":[104,254,182,32]}
+{"kind":"textbox","id":"sh/m5kbi1oj","slide":5,"text":"scene + visual","textPreview":"scene + visual","textChars":14,"textLines":1,"bbox":[104,289,182,47]}
+{"kind":"shape","id":"sh/w32dkbuh","slide":5,"bbox":[90,430,210,105]}
+{"kind":"textbox","id":"sh/x4vedgvm","slide":5,"text":"layout.csx","textPreview":"layout.csx","textChars":10,"textLines":1,"bbox":[104,444,182,32]}
+{"kind":"textbox","id":"sh/ahkvi1cb","slide":5,"text":"movimenti","textPreview":"movimenti","textChars":9,"textLines":1,"bbox":[104,479,182,47]}
+{"kind":"shape","id":"sh/v2twb6dw","slide":5,"bbox":[490,315,300,130]}
+{"kind":"textbox","id":"sh/k7mxovud","slide":5,"text":"CONVEYOR LINE","textPreview":"CONVEYOR LINE","textChars":13,"textLines":1,"bbox":[504,329,272,32]}
+{"kind":"textbox","id":"sh/58vehgvy","slide":5,"text":"scena corrente","textPreview":"scena corrente","textChars":14,"textLines":1,"bbox":[504,364,272,72]}
+{"kind":"shape","id":"sh/i54fmlc7","slide":5,"bbox":[965,240,220,105]}
+{"kind":"textbox","id":"sh/j6dwfqds","slide":5,"text":"assets/images","textPreview":"assets/images","textChars":13,"textLines":1,"bbox":[979,254,192,32]}
+{"kind":"textbox","id":"sh/sb6xsvu9","slide":5,"text":"spritesheet","textPreview":"spritesheet","textChars":11,"textLines":1,"bbox":[979,289,192,47]}
+{"kind":"shape","id":"sh/tcfel0vu","slide":5,"bbox":[965,430,220,105]}
+{"kind":"textbox","id":"sh/hgrmpwj2","slide":5,"text":"TwinSnapshot","textPreview":"TwinSnapshot","textChars":12,"textLines":1,"bbox":[979,444,192,32]}
+{"kind":"textbox","id":"sh/gfi5grih","slide":5,"text":"stato live","textPreview":"stato live","textChars":10,"textLines":1,"bbox":[979,479,192,47]}
+{"kind":"shape","id":"sh/bqx0fe9g","slide":5,"bbox":[300,292.5,190,87.5]}
+{"kind":"shape","id":"sh/qp4jm98v","slide":5,"bbox":[300,380,190,102.5]}
+{"kind":"shape","id":"sh/8f6hcj6t","slide":5,"bbox":[790,292.5,175,87.5]}
+{"kind":"shape","id":"sh/9gfy5o7e","slide":5,"bbox":[790,380,175,102.5]}
+{"kind":"textbox","id":"sh/3i94r61s","slide":5,"text":"boundary + anchor · cella sprite · mapping positionMeters","textPreview":"boundary + anchor · cella sprite · mapping positionMeters","textChars":57,"textLines":1,"bbox":[300,590,680,44]}
+{"kind":"notes","id":"nt/i107q5of","slide":5,"text":"Il selettore legge la lista scenes dallo YAML esterno. Boundary descrive x, y, width, height e anchor. Sprite descrive soltanto la cella dell'atlas. Nuove scene non richiedono modifiche al simulatore."}
+{"kind":"slide","id":"sl/x8f69ofe","slide":6,"title":"06","textShapes":23}
+{"kind":"shape","id":"sh/of2tcvy9","slide":6,"bbox":[0,0,18,720]}
+{"kind":"textbox","id":"sh/yhg7epsj","slide":6,"text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[58,42,74,34]}
+{"kind":"textbox","id":"sh/zi98nu94","slide":6,"text":"Architettura end-to-end","textPreview":"Architettura end-to-end","textChars":23,"textLines":1,"bbox":[58,76,1120,58]}
+{"kind":"textbox","id":"sh/87ipkzal","slide":6,"text":"OneLake collega il percorso real-time al modello operativo","textPreview":"OneLake collega il percorso real-time al modello operativo","textChars":58,"textLines":1,"bbox":[60,136,1100,34]}
+{"kind":"textbox","id":"sh/98rqt4r6","slide":6,"text":"ONTLYINDUSTRIAL","textPreview":"ONTLYINDUSTRIAL","textChars":15,"textLines":1,"bbox":[58,680,250,22]}
+{"kind":"textbox","id":"sh/ml07i9sv","slide":6,"text":"6","textPreview":"6","textChars":1,"textLines":1,"bbox":[1190,680,30,22]}
+{"kind":"shape","id":"sh/7m98ru9g","slide":6,"bbox":[60,225,150,95]}
+{"kind":"textbox","id":"sh/oryp8fah","slide":6,"text":"Simulator","textPreview":"Simulator","textChars":9,"textLines":1,"bbox":[74,239,122,32]}
+{"kind":"textbox","id":"sh/pc76hkr2","slide":6,"text":"config esterna","textPreview":"config esterna","textChars":14,"textLines":1,"bbox":[74,274,122,37]}
+{"kind":"shape","id":"sh/h4bupgn6","slide":6,"bbox":[250,225,150,95]}
+{"kind":"textbox","id":"sh/w32twb6l","slide":6,"text":"Event Hubs","textPreview":"Event Hubs","textChars":10,"textLines":1,"bbox":[264,239,122,32]}
+{"kind":"textbox","id":"sh/v2tcn650","slide":6,"text":"transport","textPreview":"transport","textChars":9,"textLines":1,"bbox":[264,274,122,37]}
+{"kind":"shape","id":"sh/u1kbu1ov","slide":6,"bbox":[440,225,160,95]}
+{"kind":"textbox","id":"sh/5svutgni","slide":6,"text":"Eventstream","textPreview":"Eventstream","textChars":11,"textLines":1,"bbox":[454,239,132,32]}
+{"kind":"textbox","id":"sh/47mt0b6x","slide":6,"text":"routing","textPreview":"routing","textChars":7,"textLines":1,"bbox":[454,274,132,37]}
+{"kind":"shape","id":"sh/j6dcr65c","slide":6,"bbox":[650,225,160,95]}
+{"kind":"textbox","id":"sh/i54bylor","slide":6,"text":"Eventhouse","textPreview":"Eventhouse","textChars":10,"textLines":1,"bbox":[664,239,132,32]}
+{"kind":"textbox","id":"sh/twfux0ne","slide":6,"text":"raw + typed","textPreview":"raw + typed","textChars":11,"textLines":1,"bbox":[664,274,132,37]}
+{"kind":"shape","id":"sh/svmt4v6t","slide":6,"bbox":[860,225,140,95]}
+{"kind":"textbox","id":"sh/cbe5g3ih","slide":6,"text":"OneLake","textPreview":"OneLake","textChars":7,"textLines":1,"bbox":[874,239,112,32]}
+{"kind":"textbox","id":"sh/dcnm98zm","slide":6,"text":"shortcuts","textPreview":"shortcuts","textChars":9,"textLines":1,"bbox":[874,274,112,37]}
+{"kind":"shape","id":"sh/qpwnet0b","slide":6,"bbox":[1050,225,160,95]}
+{"kind":"textbox","id":"sh/bq547yhw","slide":6,"text":"Lakehouse","textPreview":"Lakehouse","textChars":9,"textLines":1,"bbox":[1064,239,132,32]}
+{"kind":"textbox","id":"sh/0fy5k3id","slide":6,"text":"context","textPreview":"context","textChars":7,"textLines":1,"bbox":[1064,274,132,37]}
+{"kind":"shape","id":"sh/ed8n69cb","slide":6,"bbox":[210,272.5,40,0]}
+{"kind":"shape","id":"sh/fyhofetw","slide":6,"bbox":[400,272.5,40,0]}
+{"kind":"shape","id":"sh/kvu5k3ul","slide":6,"bbox":[600,272.5,50,0]}
+{"kind":"shape","id":"sh/lw36d8b6","slide":6,"bbox":[810,272.5,50,0]}
+{"kind":"shape","id":"sh/vq58j2d8","slide":6,"bbox":[1000,272.5,50,0]}
+{"kind":"shape","id":"sh/jet8nm1c","slide":6,"bbox":[650,440,160,90]}
+{"kind":"textbox","id":"sh/idk7ehkr","slide":6,"text":"KQL","textPreview":"KQL","textChars":3,"textLines":1,"bbox":[664,454,132,32]}
+{"kind":"textbox","id":"sh/50bqpcj2","slide":6,"text":"time correlation","textPreview":"time correlation","textChars":16,"textLines":1,"bbox":[664,489,132,32]}
+{"kind":"shape","id":"sh/4f2pgr2h","slide":6,"bbox":[860,420,180,90]}
+{"kind":"textbox","id":"sh/va98j210","slide":6,"text":"Digital Twin","textPreview":"Digital Twin","textChars":12,"textLines":1,"bbox":[874,434,152,32]}
+{"kind":"textbox","id":"sh/u907axkf","slide":6,"text":"Ontology","textPreview":"Ontology","textChars":8,"textLines":1,"bbox":[874,469,152,32]}
+{"kind":"shape","id":"sh/hcrqlcj6","slide":6,"bbox":[1060,545,160,80]}
+{"kind":"textbox","id":"sh/wbipc72l","slide":6,"text":"Graph + IQ","textPreview":"Graph + IQ","textChars":10,"textLines":1,"bbox":[1074,559,132,32]}
+{"kind":"textbox","id":"sh/7698f214","slide":6,"text":"questions","textPreview":"questions","textChars":9,"textLines":1,"bbox":[1074,594,132,22]}
+{"kind":"shape","id":"sh/m9szm1kf","slide":6,"bbox":[730,320,0,120]}
+{"kind":"shape","id":"sh/na1gf610","slide":6,"bbox":[950,320,180,100]}
+{"kind":"shape","id":"sh/8bahobil","slide":6,"bbox":[950,510,190,35]}
+{"kind":"notes","id":"nt/x8f69ofe","slide":6,"text":"Seguire il flusso da sinistra a destra. La configurazione esterna contiene scenario, HMI, asset e opzioni Fabric. Eventhouse gestisce la query temporale. Lakehouse offre master data e binding semantici.\n\nFonti:\nhttps://learn.microsoft.com/en-us/fabric/real-time-intelligence/digital-twin-builder/tutorial-rti-2-get-streaming-data"}
+{"kind":"slide","id":"sl/gnmp4jqx","slide":7,"title":"07","textShapes":17}
+{"kind":"shape","id":"sh/nyh4jupo","slide":7,"bbox":[0,0,18,720]}
+{"kind":"textbox","id":"sh/cb2tkvap","slide":7,"text":"07","textPreview":"07","textChars":2,"textLines":1,"bbox":[58,42,74,34]}
+{"kind":"textbox","id":"sh/dcbud0ra","slide":7,"text":"Eventhouse","textPreview":"Eventhouse","textChars":10,"textLines":1,"bbox":[58,76,1120,58]}
+{"kind":"textbox","id":"sh/ydkbm5sv","slide":7,"text":"Raw ingestion e modello tipizzato restano separati","textPreview":"Raw ingestion e modello tipizzato restano separati","textChars":50,"textLines":1,"bbox":[60,136,1100,34]}
+{"kind":"textbox","id":"sh/zedcfa9g","slide":7,"text":"ONTLYINDUSTRIAL","textPreview":"ONTLYINDUSTRIAL","textChars":15,"textLines":1,"bbox":[58,680,250,22]}
+{"kind":"textbox","id":"sh/kzmdova1","slide":7,"text":"7","textPreview":"7","textChars":1,"textLines":1,"bbox":[1190,680,30,22]}
+{"kind":"shape","id":"sh/l0vuh0rm","slide":7,"bbox":[80,230,210,85]}
+{"kind":"textbox","id":"sh/eh0ba1sr","slide":7,"text":"Telemetry","textPreview":"Telemetry","textChars":9,"textLines":1,"bbox":[94,244,182,32]}
+{"kind":"textbox","id":"sh/fi9c369c","slide":7,"text":"narrow records","textPreview":"narrow records","textChars":14,"textLines":1,"bbox":[94,279,182,27]}
+{"kind":"shape","id":"sh/baxkjqlk","slide":7,"bbox":[80,380,210,85]}
+{"kind":"textbox","id":"sh/a9ojq5kz","slide":7,"text":"BusinessEvents","textPreview":"BusinessEvents","textChars":14,"textLines":1,"bbox":[94,394,182,32]}
+{"kind":"textbox","id":"sh/xcz2l03q","slide":7,"text":"state transitions","textPreview":"state transitions","textChars":17,"textLines":1,"bbox":[94,429,182,27]}
+{"kind":"shape","id":"sh/cbq1sv25","slide":7,"bbox":[385,300,220,100]}
+{"kind":"textbox","id":"sh/n6x0fqlo","slide":7,"text":"Update policies","textPreview":"Update policies","textChars":15,"textLines":1,"bbox":[399,314,192,32]}
+{"kind":"textbox","id":"sh/25ojml43","slide":7,"text":"stored projections","textPreview":"stored projections","textChars":18,"textLines":1,"bbox":[399,349,192,42]}
+{"kind":"shape","id":"sh/7yl8vy9s","slide":7,"bbox":[290,272.5,95,77.5]}
+{"kind":"shape","id":"sh/sfy907ah","slide":7,"bbox":[290,350,95,72.5]}
+{"kind":"shape","id":"sh/f2d0b6lc","slide":7,"bbox":[720,205,210,70]}
+{"kind":"textbox","id":"sh/eh4jil4r","slide":7,"text":"MotorTelemetry","textPreview":"MotorTelemetry","textChars":14,"textLines":1,"bbox":[734,219,182,46]}
+{"kind":"shape","id":"sh/id4ju1oz","slide":7,"bbox":[720,300,210,70]}
+{"kind":"textbox","id":"sh/jedkn654","slide":7,"text":"ConveyorTelemetry","textPreview":"ConveyorTelemetry","textChars":17,"textLines":1,"bbox":[734,314,182,46]}
+{"kind":"shape","id":"sh/4fm1wb6p","slide":7,"bbox":[720,395,210,70]}
+{"kind":"textbox","id":"sh/50v2pgna","slide":7,"text":"PackageTelemetry","textPreview":"PackageTelemetry","textChars":16,"textLines":1,"bbox":[734,409,182,46]}
+{"kind":"shape","id":"sh/q143ylov","slide":7,"bbox":[980,300,210,95]}
+{"kind":"textbox","id":"sh/r2dkrq5g","slide":7,"text":"Lifecycle events","textPreview":"Lifecycle events","textChars":16,"textLines":1,"bbox":[994,314,182,32]}
+{"kind":"textbox","id":"sh/s3ml0v61","slide":7,"text":"conveyor + truck","textPreview":"conveyor + truck","textChars":16,"textLines":1,"bbox":[994,349,182,37]}
+{"kind":"shape","id":"sh/ripsrmtc","slide":7,"bbox":[605,240,115,110]}
+{"kind":"shape","id":"sh/6hgbihcr","slide":7,"bbox":[605,335,115,15]}
+{"kind":"shape","id":"sh/uponm90b","slide":7,"bbox":[605,350,115,80]}
+{"kind":"shape","id":"sh/vah4fehw","slide":7,"bbox":[605,347.5,375,34.5]}
+{"kind":"textbox","id":"sh/ozq5szq9","slide":7,"text":"Stored functions mantengono la logica riutilizzabile nel database","textPreview":"Stored functions mantengono la logica riutilizzabile nel database","textChars":65,"textLines":1,"bbox":[310,565,660,40]}
+{"kind":"notes","id":"nt/gnmp4jqx","slide":7,"text":"Le update policy trasformano i nuovi extent. Le stored functions vengono salvate nei metadati del database e sono riutilizzabili da query, dashboard e agent grounding.\n\nFonti:\nhttps://learn.microsoft.com/en-us/fabric/real-time-intelligence/create-functions"}
+{"kind":"slide","id":"sl/fu1gfa1s","slide":8,"title":"08","textShapes":11}
+{"kind":"shape","id":"sh/ehgvihwr","slide":8,"bbox":[0,0,18,720]}
+{"kind":"textbox","id":"sh/18byd4zy","slide":8,"text":"08","textPreview":"08","textChars":2,"textLines":1,"bbox":[58,42,74,34]}
+{"kind":"textbox","id":"sh/g72x4zyd","slide":8,"text":"OneLake e Lakehouse","textPreview":"OneLake e Lakehouse","textChars":19,"textLines":1,"bbox":[58,76,1120,58]}
+{"kind":"textbox","id":"sh/ri9g7uhw","slide":8,"text":"Le shortcut portano le tabelle tipizzate nel punto di binding del twin","textPreview":"Le shortcut portano le tabelle tipizzate nel punto di binding del twin","textChars":70,"textLines":1,"bbox":[60,136,1100,34]}
+{"kind":"textbox","id":"sh/6h0fypgb","slide":8,"text":"ONTLYINDUSTRIAL","textPreview":"ONTLYINDUSTRIAL","textChars":15,"textLines":1,"bbox":[58,680,250,22]}
+{"kind":"textbox","id":"sh/tkby9kzm","slide":8,"text":"8","textPreview":"8","textChars":1,"textLines":1,"bbox":[1190,680,30,22]}
+{"kind":"textbox","id":"sh/sjix0zy1","slide":8,"text":"EVENTHOUSE","textPreview":"EVENTHOUSE","textChars":10,"textLines":1,"bbox":[100,215,310,40]}
+{"kind":"textbox","id":"sh/je9g3ahk","slide":8,"text":"5 tabelle tipizzate\nRunId · Timestamp · ID · Value","textPreview":"5 tabelle tipizzate | RunId · Timestamp · ID · Value","textChars":50,"textLines":2,"bbox":[100,275,310,150]}
+{"kind":"shape","id":"sh/id0fu50z","slide":8,"bbox":[480,285,300,110]}
+{"kind":"textbox","id":"sh/o7ydoret","slide":8,"text":"ONELAKE SHORTCUT","textPreview":"ONELAKE SHORTCUT","textChars":16,"textLines":1,"bbox":[500,317,260,45]}
+{"kind":"textbox","id":"sh/98rehwve","slide":8,"text":"LAKEHOUSE","textPreview":"LAKEHOUSE","textChars":9,"textLines":1,"bbox":[860,215,310,40]}
+{"kind":"textbox","id":"sh/m5gvmhwn","slide":8,"text":"Master data + topology\nRelazioni derivate","textPreview":"Master data + topology | Relazioni derivate","textChars":41,"textLines":2,"bbox":[860,275,310,150]}
+{"kind":"shape","id":"sh/n6pwfmd8","slide":8,"bbox":[410,338,70,4]}
+{"kind":"shape","id":"sh/0jydkreh","slide":8,"bbox":[780,338,80,4]}
+{"kind":"textbox","id":"sh/1k7edwv2","slide":8,"text":"Nessuna seconda pipeline di ingestione","textPreview":"Nessuna seconda pipeline di ingestione","textChars":38,"textLines":1,"bbox":[365,500,550,46]}
+{"kind":"notes","id":"nt/fu1gfa1s","slide":8,"text":"Digital Twin Builder richiede i dati nel Lakehouse. La guida RTI usa OneLake availability sull'Eventhouse e una shortcut verso il Lakehouse. Attendere la latenza prima del refresh.\n\nFonti:\nhttps://learn.microsoft.com/en-us/fabric/real-time-intelligence/digital-twin-builder/overview\nhttps://learn.microsoft.com/en-us/fabric/real-time-intelligence/digital-twin-builder/tutorial-rti-2-get-streaming-data"}
+{"kind":"slide","id":"sl/udsvah03","slide":9,"title":"09","textShapes":17}
+{"kind":"shape","id":"sh/va103ep4","slide":9,"bbox":[0,0,18,720]}
+{"kind":"textbox","id":"sh/1cfmhgne","slide":9,"text":"09","textPreview":"09","textChars":2,"textLines":1,"bbox":[58,42,74,34]}
+{"kind":"textbox","id":"sh/0b65obm9","slide":9,"text":"Digital Twin e Ontology","textPreview":"Digital Twin e Ontology","textChars":23,"textLines":1,"bbox":[58,76,1120,58]}
+{"kind":"textbox","id":"sh/nex4jq5k","slide":9,"text":"Un vocabolario condiviso collega identità, proprietà e relazioni","textPreview":"Un vocabolario condiviso collega identità, proprietà e relazioni","textChars":64,"textLines":1,"bbox":[60,136,1100,34]}
+{"kind":"textbox","id":"sh/mdonql4z","slide":9,"text":"ONTLYINDUSTRIAL","textPreview":"ONTLYINDUSTRIAL","textChars":15,"textLines":1,"bbox":[58,680,250,22]}
+{"kind":"textbox","id":"sh/9gzml0nq","slide":9,"text":"9","textPreview":"9","textChars":1,"textLines":1,"bbox":[1190,680,30,22]}
+{"kind":"shape","id":"sh/ofq5svm5","slide":9,"bbox":[500,290,210,100]}
+{"kind":"textbox","id":"sh/bih4na5w","slide":9,"text":"Conveyor","textPreview":"Conveyor","textChars":8,"textLines":1,"bbox":[514,304,182,32]}
+{"kind":"textbox","id":"sh/ah8nu54b","slide":9,"text":"C01 · speed","textPreview":"C01 · speed","textChars":11,"textLines":1,"bbox":[514,339,182,42]}
+{"kind":"shape","id":"sh/oza1gfyh","slide":9,"bbox":[120,210,190,95]}
+{"kind":"textbox","id":"sh/p0ji9kf2","slide":9,"text":"Motor","textPreview":"Motor","textChars":5,"textLines":1,"bbox":[134,224,162,32]}
+{"kind":"textbox","id":"sh/2xsjepgb","slide":9,"text":"M01 / M02 · current","textPreview":"M01 / M02 · current","textChars":19,"textLines":1,"bbox":[134,259,162,37]}
+{"kind":"shape","id":"sh/3y107axw","slide":9,"bbox":[120,445,190,95]}
+{"kind":"textbox","id":"sh/cnu1kzyd","slide":9,"text":"Package","textPreview":"Package","textChars":7,"textLines":1,"bbox":[134,459,162,32]}
+{"kind":"textbox","id":"sh/do3id4fy","slide":9,"text":"P001-P004 · position","textPreview":"P001-P004 · position","textChars":20,"textLines":1,"bbox":[134,494,162,37]}
+{"kind":"shape","id":"sh/qlcjipgn","slide":9,"bbox":[875,445,190,95]}
+{"kind":"textbox","id":"sh/bml0buxs","slide":9,"text":"Truck","textPreview":"Truck","textChars":5,"textLines":1,"bbox":[889,459,162,32]}
+{"kind":"textbox","id":"sh/0ru1ozyp","slide":9,"text":"T01","textPreview":"T01","textChars":3,"textLines":1,"bbox":[889,494,162,37]}
+{"kind":"shape","id":"sh/v2l4nitk","slide":9,"bbox":[310,257.5,190,82.5]}
+{"kind":"shape","id":"sh/u1cnedcz","slide":9,"bbox":[310,340,190,152.5]}
+{"kind":"shape","id":"sh/h43mp8ba","slide":9,"bbox":[310,488,565,4.5]}
+{"kind":"textbox","id":"sh/76h0zup8","slide":9,"text":"drives","textPreview":"drives","textChars":6,"textLines":1,"bbox":[330,230,130,32]}
+{"kind":"textbox","id":"sh/ml8j6p8n","slide":9,"text":"travelsOn","textPreview":"travelsOn","textChars":9,"textLines":1,"bbox":[330,430,140,32]}
+{"kind":"textbox","id":"sh/hcji5o7a","slide":9,"text":"loadedOn","textPreview":"loadedOn","textChars":8,"textLines":1,"bbox":[635,500,150,32]}
+{"kind":"textbox","id":"sh/wba1cjqp","slide":9,"text":"Identity key stabili\nTimestamp per le serie\nRunId come contesto","textPreview":"Identity key stabili | Timestamp per le serie | RunId come contesto","textChars":63,"textLines":3,"bbox":[900,210,240,135]}
+{"kind":"notes","id":"nt/udsvah03","slide":9,"text":"Ontology definisce entity type, proprieta, relazioni e data binding. Gli aggiornamenti upstream richiedono il refresh del graph model prima di apparire nell'Ontology.\n\nFonti:\nhttps://learn.microsoft.com/en-us/fabric/iq/ontology/overview"}
+{"kind":"slide","id":"sl/m90b6t0r","slide":10,"title":"10","textShapes":17}
+{"kind":"shape","id":"sh/0nut8rul","slide":10,"bbox":[0,0,18,720]}
+{"kind":"textbox","id":"sh/xc3mho32","slide":10,"text":"10","textPreview":"10","textChars":2,"textLines":1,"bbox":[58,42,74,34]}
+{"kind":"textbox","id":"sh/cbu58j2h","slide":10,"text":"Graph e tempo","textPreview":"Graph e tempo","textChars":13,"textLines":1,"bbox":[58,76,1120,58]}
+{"kind":"textbox","id":"sh/zelojyl8","slide":10,"text":"Le relazioni persistenti e quelle temporali richiedono modelli diversi","textPreview":"Le relazioni persistenti e quelle temporali richiedono modelli diversi","textChars":70,"textLines":1,"bbox":[60,136,1100,34]}
+{"kind":"textbox","id":"sh/ydcnatkn","slide":10,"text":"ONTLYINDUSTRIAL","textPreview":"ONTLYINDUSTRIAL","textChars":15,"textLines":1,"bbox":[58,680,250,22]}
+{"kind":"textbox","id":"sh/l036l83y","slide":10,"text":"10","textPreview":"10","textChars":2,"textLines":1,"bbox":[1190,680,30,22]}
+{"kind":"textbox","id":"sh/kzu5c32t","slide":10,"text":"GRAPH","textPreview":"GRAPH","textChars":5,"textLines":1,"bbox":[95,205,450,36]}
+{"kind":"shape","id":"sh/725onyl4","slide":10,"bbox":[95,295,125,70]}
+{"kind":"textbox","id":"sh/m1cnetkj","slide":10,"text":"Motor","textPreview":"Motor","textChars":5,"textLines":1,"bbox":[109,309,97,46]}
+{"kind":"shape","id":"sh/s7yt4b21","slide":10,"bbox":[300,295,145,70]}
+{"kind":"textbox","id":"sh/d87uxg3m","slide":10,"text":"Conveyor","textPreview":"Conveyor","textChars":8,"textLines":1,"bbox":[314,309,117,46]}
+{"kind":"shape","id":"sh/q5gb21kb","slide":10,"bbox":[300,455,145,70]}
+{"kind":"textbox","id":"sh/r6pcv6lw","slide":10,"text":"Package","textPreview":"Package","textChars":7,"textLines":1,"bbox":[314,469,117,46]}
+{"kind":"shape","id":"sh/0bit8b2d","slide":10,"bbox":[95,455,125,70]}
+{"kind":"textbox","id":"sh/1cru1g3y","slide":10,"text":"Truck","textPreview":"Truck","textChars":5,"textLines":1,"bbox":[109,469,97,46]}
+{"kind":"shape","id":"sh/jq9gvuh4","slide":10,"bbox":[220,330,80,0]}
+{"kind":"shape","id":"sh/ip0f2p0j","slide":10,"bbox":[372.5,365,0,90]}
+{"kind":"shape","id":"sh/5cryx4za","slide":10,"bbox":[220,490,80,0]}
+{"kind":"textbox","id":"sh/p0ru503u","slide":10,"text":"drives · travelsOn · loadedOn","textPreview":"drives · travelsOn · loadedOn","textChars":29,"textLines":1,"bbox":[95,575,430,36]}
+{"kind":"shape","id":"sh/xwnupgvy","slide":10,"bbox":[625,205,3,420]}
+{"kind":"textbox","id":"sh/wvetgbud","slide":10,"text":"KQL","textPreview":"KQL","textChars":3,"textLines":1,"bbox":[735,205,450,36]}
+{"kind":"textbox","id":"sh/bu5cnqd8","slide":10,"text":"position(t)","textPreview":"position(t)","textChars":11,"textLines":1,"bbox":[735,290,170,65]}
+{"kind":"textbox","id":"sh/atwbelcn","slide":10,"text":"zona","textPreview":"zona","textChars":4,"textLines":1,"bbox":[935,305,100,35]}
+{"kind":"textbox","id":"sh/lk7ut0va","slide":10,"text":"current(t)","textPreview":"current(t)","textChars":10,"textLines":1,"bbox":[1060,290,150,65]}
+{"kind":"shape","id":"sh/kjytkvup","slide":10,"bbox":[905,320,30,3]}
+{"kind":"shape","id":"sh/jypcrqd4","slide":10,"bbox":[1035,320,25,3]}
+{"kind":"textbox","id":"sh/yxgbilcj","slide":10,"text":"PackageMotorSamples(RunId)","textPreview":"PackageMotorSamples(RunId)","textChars":26,"textLines":1,"bbox":[775,430,360,70]}
+{"kind":"textbox","id":"sh/1o3ahwvq","slide":10,"text":"Il motore cambia durante la corsa","textPreview":"Il motore cambia durante la corsa","textChars":33,"textLines":1,"bbox":[780,550,350,38]}
+{"kind":"notes","id":"nt/m90b6t0r","slide":10,"text":"Il graph risponde a domande di percorso e topologia. KQL risolve una relazione valida in un istante. La sintassi GQL usa MATCH e RETURN per attraversare gli edge.\n\nFonti:\nhttps://learn.microsoft.com/en-us/fabric/graph/gql-language-guide"}
+{"kind":"slide","id":"sl/jetc3ut0","slide":11,"title":"11","textShapes":17}
+{"kind":"shape","id":"sh/p07ixkn6","slide":11,"bbox":[0,0,18,720]}
+{"kind":"textbox","id":"sh/xcryxg7y","slide":11,"text":"11","textPreview":"11","textChars":2,"textLines":1,"bbox":[58,42,74,34]}
+{"kind":"textbox","id":"sh/wbih4b6d","slide":11,"text":"La correlazione KQL","textPreview":"La correlazione KQL","textChars":19,"textLines":1,"bbox":[58,76,1120,58]}
+{"kind":"textbox","id":"sh/n69grmpw","slide":11,"text":"Cinque evidenze producono una risposta tracciabile","textPreview":"Cinque evidenze producono una risposta tracciabile","textChars":50,"textLines":1,"bbox":[60,136,1100,34]}
+{"kind":"textbox","id":"sh/250zy18b","slide":11,"text":"ONTLYINDUSTRIAL","textPreview":"ONTLYINDUSTRIAL","textChars":15,"textLines":1,"bbox":[58,680,250,22]}
+{"kind":"textbox","id":"sh/98rytw72","slide":11,"text":"11","textPreview":"11","textChars":2,"textLines":1,"bbox":[1190,680,30,22]}
+{"kind":"shape","id":"sh/o7ih0r6h","slide":11,"bbox":[60,255,185,150]}
+{"kind":"textbox","id":"sh/72t03qp0","slide":11,"text":"RUN","textPreview":"RUN","textChars":3,"textLines":1,"bbox":[74,269,157,32]}
+{"kind":"textbox","id":"sh/61kzalof","slide":11,"text":"RunId\nultima corsa","textPreview":"RunId | ultima corsa","textChars":18,"textLines":2,"bbox":[74,304,157,92]}
+{"kind":"shape","id":"sh/ofqtgnyt","slide":11,"bbox":[300,255,185,150]}
+{"kind":"textbox","id":"sh/9gza9sze","slide":11,"text":"POSIZIONE","textPreview":"POSIZIONE","textChars":9,"textLines":1,"bbox":[314,269,157,32]}
+{"kind":"textbox","id":"sh/mdobedg3","slide":11,"text":"P004\n≈ 9,8 m","textPreview":"P004 | ≈ 9,8 m","textChars":12,"textLines":2,"bbox":[314,304,157,92]}
+{"kind":"shape","id":"sh/3qhsfypc","slide":11,"bbox":[245,330,55,0]}
+{"kind":"shape","id":"sh/0b6tc3yx","slide":11,"bbox":[540,255,185,150]}
+{"kind":"textbox","id":"sh/1cfa58zi","slide":11,"text":"ZONA","textPreview":"ZONA","textChars":4,"textLines":1,"bbox":[554,269,157,32]}
+{"kind":"textbox","id":"sh/epobatgr","slide":11,"text":"M02\n[5,10)","textPreview":"M02 | [5,10)","textChars":10,"textLines":2,"bbox":[554,304,157,92]}
+{"kind":"shape","id":"sh/v2hsbyp0","slide":11,"bbox":[485,330,55,0]}
+{"kind":"shape","id":"sh/cn6t83y1","slide":11,"bbox":[780,255,185,150]}
+{"kind":"textbox","id":"sh/dofa18z6","slide":11,"text":"SEGNALE","textPreview":"SEGNALE","textChars":7,"textLines":1,"bbox":[794,269,157,32]}
+{"kind":"textbox","id":"sh/tsnip0ny","slide":11,"text":"current\n13,1 A","textPreview":"current | 13,1 A","textChars":14,"textLines":2,"bbox":[794,304,157,92]}
+{"kind":"shape","id":"sh/fy1cnipk","slide":11,"bbox":[725,330,55,0]}
+{"kind":"shape","id":"sh/7650nq5s","slide":11,"bbox":[1020,255,185,150]}
+{"kind":"textbox","id":"sh/65wzelo7","slide":11,"text":"STIMA","textPreview":"STIMA","textChars":5,"textLines":1,"bbox":[1034,269,157,32]}
+{"kind":"textbox","id":"sh/l43ilgn2","slide":11,"text":"18 kg × 0,30\n5,4 A · T01","textPreview":"18 kg × 0,30 | 5,4 A · T01","textChars":24,"textLines":2,"bbox":[1034,304,157,92]}
+{"kind":"shape","id":"sh/a147m5ob","slide":11,"bbox":[965,330,55,0]}
+{"kind":"textbox","id":"sh/j2lgjq5w","slide":11,"text":"PackageImpactByTruck('T01', runId)","textPreview":"PackageImpactByTruck('T01', runId)","textChars":34,"textLines":1,"bbox":[315,490,650,70]}
+{"kind":"textbox","id":"sh/y1czalob","slide":11,"text":"13,1 A osservati nella zona · 5,4 A stimati per P004","textPreview":"13,1 A osservati nella zona · 5,4 A stimati per P004","textChars":52,"textLines":1,"bbox":[335,585,610,38]}
+{"kind":"notes","id":"nt/jetc3ut0","slide":11,"text":"Eseguire prima PackageMotorSamples, poi PackageJourney e infine PackageImpactByTruck. Il join usa RunId, Timestamp e MotorId. Il master data aggiunge il peso e la funzione calcola il contributo stimato."}
+{"kind":"slide","id":"sl/8f2psfyx","slide":12,"title":"12","textShapes":29}
+{"kind":"shape","id":"sh/9k3apob2","slide":12,"bbox":[0,0,18,720]}
+{"kind":"textbox","id":"sh/1gbm9s3a","slide":12,"text":"12","textPreview":"12","textChars":2,"textLines":1,"bbox":[58,42,74,34]}
+{"kind":"textbox","id":"sh/0f2lgnmp","slide":12,"text":"Demo live","textPreview":"Demo live","textChars":9,"textLines":1,"bbox":[58,76,1120,58]}
+{"kind":"textbox","id":"sh/ra943il8","slide":12,"text":"Dalla configurazione esterna alla risposta operativa","textPreview":"Dalla configurazione esterna alla risposta operativa","textChars":52,"textLines":1,"bbox":[60,136,1100,34]}
+{"kind":"textbox","id":"sh/q903ad4n","slide":12,"text":"ONTLYINDUSTRIAL","textPreview":"ONTLYINDUSTRIAL","textChars":15,"textLines":1,"bbox":[58,680,250,22]}
+{"kind":"textbox","id":"sh/dcbm583y","slide":12,"text":"12","textPreview":"12","textChars":2,"textLines":1,"bbox":[1190,680,30,22]}
+{"kind":"textbox","id":"sh/sb2lcnmd","slide":12,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[90,205,55,46]}
+{"kind":"shape","id":"sh/b6d4f2lc","slide":12,"bbox":[160,226,80,3]}
+{"kind":"textbox","id":"sh/a543mx4r","slide":12,"text":"Scenario + HMI","textPreview":"Scenario + HMI","textChars":14,"textLines":1,"bbox":[270,205,360,46]}
+{"kind":"textbox","id":"sh/wvupgz6t","slide":12,"text":"3 min","textPreview":"3 min","textChars":5,"textLines":1,"bbox":[720,205,110,46]}
+{"kind":"textbox","id":"sh/xw3q94ne","slide":12,"text":"due YAML + due script","textPreview":"due YAML + due script","textChars":21,"textLines":1,"bbox":[900,205,250,46]}
+{"kind":"textbox","id":"sh/atc7epon","slide":12,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[90,275,55,46]}
+{"kind":"shape","id":"sh/bulo7u58","slide":12,"bbox":[160,296,80,3]}
+{"kind":"textbox","id":"sh/orapcf6h","slide":12,"text":"Contract + run","textPreview":"Contract + run","textChars":14,"textLines":1,"bbox":[270,275,360,46]}
+{"kind":"textbox","id":"sh/9sj65kn2","slide":12,"text":"2 min","textPreview":"2 min","textChars":5,"textLines":1,"bbox":[720,275,110,46]}
+{"kind":"textbox","id":"sh/mps7a5or","slide":12,"text":"envelope + RunId","textPreview":"envelope + RunId","textChars":16,"textLines":1,"bbox":[900,275,250,46]}
+{"kind":"textbox","id":"sh/nq1o3a5w","slide":12,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[90,345,55,46]}
+{"kind":"shape","id":"sh/0nap8f6l","slide":12,"bbox":[160,366,80,3]}
+{"kind":"textbox","id":"sh/1oj61kn6","slide":12,"text":"Eventhouse","textPreview":"Eventhouse","textChars":10,"textLines":1,"bbox":[270,345,360,46]}
+{"kind":"textbox","id":"sh/hkbm5wzu","slide":12,"text":"3 min","textPreview":"3 min","textChars":5,"textLines":1,"bbox":[720,345,110,46]}
+{"kind":"textbox","id":"sh/gj25cry9","slide":12,"text":"raw + typed","textPreview":"raw + typed","textChars":11,"textLines":1,"bbox":[900,345,250,46]}
+{"kind":"textbox","id":"sh/fit436ho","slide":12,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[90,415,55,46]}
+{"kind":"shape","id":"sh/uh0na1g3","slide":12,"bbox":[160,436,80,3]}
+{"kind":"textbox","id":"sh/tgrm1wzy","slide":12,"text":"Twin + Ontology","textPreview":"Twin + Ontology","textChars":15,"textLines":1,"bbox":[270,415,360,46]}
+{"kind":"textbox","id":"sh/sfi58ryd","slide":12,"text":"3 min","textPreview":"3 min","textChars":5,"textLines":1,"bbox":[720,415,110,46]}
+{"kind":"textbox","id":"sh/7u94zmhs","slide":12,"text":"asset + relazioni","textPreview":"asset + relazioni","textChars":17,"textLines":1,"bbox":[900,415,250,46]}
+{"kind":"textbox","id":"sh/6t0n6hg7","slide":12,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[90,485,55,46]}
+{"kind":"shape","id":"sh/dcv6dgz2","slide":12,"bbox":[160,506,80,3]}
+{"kind":"textbox","id":"sh/cbm5kbyh","slide":12,"text":"Graph","textPreview":"Graph","textChars":5,"textLines":1,"bbox":[270,485,360,46]}
+{"kind":"textbox","id":"sh/alwbitsn","slide":12,"text":"2 min","textPreview":"2 min","textChars":5,"textLines":1,"bbox":[720,485,110,46]}
+{"kind":"textbox","id":"sh/bm5sryt8","slide":12,"text":"percorso persistente","textPreview":"percorso persistente","textChars":20,"textLines":1,"bbox":[900,485,250,46]}
+{"kind":"textbox","id":"sh/wnetkjat","slide":12,"text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[90,555,55,46]}
+{"kind":"shape","id":"sh/xonutobe","slide":12,"bbox":[160,576,80,3]}
+{"kind":"textbox","id":"sh/mhcbe9sr","slide":12,"text":"KQL answer","textPreview":"KQL answer","textChars":10,"textLines":1,"bbox":[270,555,360,46]}
+{"kind":"textbox","id":"sh/nilsnetc","slide":12,"text":"3 min","textPreview":"3 min","textChars":5,"textLines":1,"bbox":[720,555,110,46]}
+{"kind":"textbox","id":"sh/ojutgjah","slide":12,"text":"picco osservato","textPreview":"picco osservato","textChars":15,"textLines":1,"bbox":[900,555,250,46]}
+{"kind":"notes","id":"nt/8f2psfyx","slide":12,"text":"Seguire il runbook in demo.md. Piano di recupero: se OneLake non ha ancora recepito la corsa, mostrare KQL live e usare la corsa precedente gia materializzata per Twin e Graph."}
+{"kind":"slide","id":"sl/hgzapcr6","slide":13,"title":"13","textShapes":14}
+{"kind":"shape","id":"sh/7mdg3als","slide":13,"bbox":[0,0,18,720]}
+{"kind":"textbox","id":"sh/q50nydsj","slide":13,"text":"13","textPreview":"13","textChars":2,"textLines":1,"bbox":[58,42,74,34]}
+{"kind":"textbox","id":"sh/bq9orito","slide":13,"text":"Domande per Fabric IQ","textPreview":"Domande per Fabric IQ","textChars":21,"textLines":1,"bbox":[58,76,1120,58]}
+{"kind":"textbox","id":"sh/o3i5w3ad","slide":13,"text":"Il linguaggio operativo poggia su binding e relazioni governate","textPreview":"Il linguaggio operativo poggia su binding e relazioni governate","textChars":63,"textLines":1,"bbox":[60,136,1100,34]}
+{"kind":"textbox","id":"sh/p4r6p8by","slide":13,"text":"ONTLYINDUSTRIAL","textPreview":"ONTLYINDUSTRIAL","textChars":15,"textLines":1,"bbox":[58,680,250,22]}
+{"kind":"textbox","id":"sh/21gnuts7","slide":13,"text":"13","textPreview":"13","textChars":2,"textLines":1,"bbox":[1190,680,30,22]}
+{"kind":"textbox","id":"sh/32ponyts","slide":13,"text":"STATO","textPreview":"STATO","textChars":5,"textLines":1,"bbox":[85,205,165,55]}
+{"kind":"textbox","id":"sh/gzy5s3a1","slide":13,"text":"Qual è l'ultimo stato di C01, M01 e M02?","textPreview":"Qual è l'ultimo stato di C01, M01 e M02?","textChars":40,"textLines":1,"bbox":[285,205,855,62]}
+{"kind":"textbox","id":"sh/1076lobm","slide":13,"text":"LIFECYCLE","textPreview":"LIFECYCLE","textChars":9,"textLines":1,"bbox":[85,305,165,55]}
+{"kind":"textbox","id":"sh/hcfy9k3u","slide":13,"text":"Quali package dell'ultima corsa sono su T01?","textPreview":"Quali package dell'ultima corsa sono su T01?","textChars":44,"textLines":1,"bbox":[285,305,855,62]}
+{"kind":"textbox","id":"sh/gb6x0zm9","slide":13,"text":"IMPATTO","textPreview":"IMPATTO","textChars":7,"textLines":1,"bbox":[85,405,165,55]}
+{"kind":"textbox","id":"sh/vaxg7ulo","slide":13,"text":"Quale package ha il contributo stimato maggiore?","textPreview":"Quale package ha il contributo stimato maggiore?","textChars":48,"textLines":1,"bbox":[285,405,855,62]}
+{"kind":"textbox","id":"sh/u9ofyp43","slide":13,"text":"PERCORSO","textPreview":"PERCORSO","textChars":8,"textLines":1,"bbox":[85,505,165,55]}
+{"kind":"textbox","id":"sh/t8fy5k3i","slide":13,"text":"Come si collegano motore, conveyor, package e truck?","textPreview":"Come si collegano motore, conveyor, package e truck?","textChars":52,"textLines":1,"bbox":[285,505,855,62]}
+{"kind":"textbox","id":"sh/876xwfmx","slide":13,"text":"Stesse parole, sorgenti diverse, significato condiviso","textPreview":"Stesse parole, sorgenti diverse, significato condiviso","textChars":54,"textLines":1,"bbox":[275,620,740,38]}
+{"kind":"notes","id":"nt/hgzapcr6","slide":13,"text":"Ontology offre un vocabolario condiviso e una superficie di query sui concetti. Le domande possono essere distribuite verso Graph, KQL e le sorgenti OneLake in base al modello.\n\nFonti:\nhttps://learn.microsoft.com/en-us/fabric/iq/ontology/overview"}
+{"kind":"slide","id":"sl/6lsnupw7","slide":14,"title":"14","textShapes":14}
+{"kind":"shape","id":"sh/z650byxo","slide":14,"bbox":[0,0,18,720]}
+{"kind":"textbox","id":"sh/xc7eds76","slide":14,"text":"14","textPreview":"14","textChars":2,"textLines":1,"bbox":[58,42,74,34]}
+{"kind":"textbox","id":"sh/wbydknq1","slide":14,"text":"Prossimi passi in Fabric","textPreview":"Prossimi passi in Fabric","textChars":24,"textLines":1,"bbox":[58,76,1120,58]}
+{"kind":"textbox","id":"sh/jepwf2pc","slide":14,"text":"ONTLYINDUSTRIAL","textPreview":"ONTLYINDUSTRIAL","textChars":15,"textLines":1,"bbox":[58,680,250,22]}
+{"kind":"textbox","id":"sh/idgvmx8r","slide":14,"text":"14","textPreview":"14","textChars":2,"textLines":1,"bbox":[1190,680,30,22]}
+{"kind":"textbox","id":"sh/5grehs7i","slide":14,"text":"INGESTIONE","textPreview":"INGESTIONE","textChars":10,"textLines":1,"bbox":[90,230,250,80]}
+{"kind":"textbox","id":"sh/kfidonqx","slide":14,"text":"Eventstream + Eventhouse","textPreview":"Eventstream + Eventhouse","textChars":24,"textLines":1,"bbox":[90,320,250,40]}
+{"kind":"textbox","id":"sh/zi5c3y98","slide":14,"text":"+","textPreview":"+","textChars":1,"textLines":1,"bbox":[375,260,60,60]}
+{"kind":"textbox","id":"sh/ehwvat8n","slide":14,"text":"MODELLO","textPreview":"MODELLO","textChars":7,"textLines":1,"bbox":[470,230,300,80]}
+{"kind":"textbox","id":"sh/c3e1gjyd","slide":14,"text":"OneLake + Lakehouse","textPreview":"OneLake + Lakehouse","textChars":19,"textLines":1,"bbox":[470,320,300,40]}
+{"kind":"textbox","id":"sh/x4ni9ofy","slide":14,"text":"+","textPreview":"+","textChars":1,"textLines":1,"bbox":[815,260,60,60]}
+{"kind":"textbox","id":"sh/a1wze9g7","slide":14,"text":"SEMANTICA","textPreview":"SEMANTICA","textChars":9,"textLines":1,"bbox":[910,230,280,80]}
+{"kind":"textbox","id":"sh/b2507exs","slide":14,"text":"Twin + Ontology + Graph","textPreview":"Twin + Ontology + Graph","textChars":23,"textLines":1,"bbox":[910,320,280,40]}
+{"kind":"shape","id":"sh/kre1k3y9","slide":14,"bbox":[180,440,920,4]}
+{"kind":"textbox","id":"sh/ls7idofu","slide":14,"text":"Prima uscita: 03-diagnostics.kql senza violazioni sull'ultimo RunId","textPreview":"Prima uscita: 03-diagnostics.kql senza violazioni sull'ultimo RunId","textChars":67,"textLines":1,"bbox":[190,485,900,70]}
+{"kind":"textbox","id":"sh/y5wjitgj","slide":14,"text":"Poi: binding, Fabric IQ e prova della sessione","textPreview":"Poi: binding, Fabric IQ e prova della sessione","textChars":46,"textLines":1,"bbox":[480,600,320,42]}
+{"kind":"notes","id":"nt/6lsnupw7","slide":14,"text":"Ordine di lavoro: completare una corsa Event Hubs–Eventhouse e ottenere diagnostica pulita. Poi creare shortcut e tabelle Lakehouse. Infine configurare Digital Twin Builder, Ontology e Graph. Conservare una corsa valida come fallback della demo."}
+{"kind":"slide","id":"sl/um09lu","slide":15,"title":"15","textShapes":14}
+{"kind":"shape","id":"sh/t8jq90ji","slide":15,"bbox":[0,0,18,720]}
+{"kind":"textbox","id":"sh/fe10zalk","slide":15,"text":"15","textPreview":"15","textChars":2,"textLines":1,"bbox":[58,42,74,34]}
+{"kind":"textbox","id":"sh/udsz654z","slide":15,"text":"Cosa portare a casa","textPreview":"Cosa portare a casa","textChars":19,"textLines":1,"bbox":[58,76,1120,58]}
+{"kind":"textbox","id":"sh/pk3i5k3m","slide":15,"text":"ONTLYINDUSTRIAL","textPreview":"ONTLYINDUSTRIAL","textChars":15,"textLines":1,"bbox":[58,680,250,22]}
+{"kind":"textbox","id":"sh/4juhcfm1","slide":15,"text":"15","textPreview":"15","textChars":2,"textLines":1,"bbox":[1190,680,30,22]}
+{"kind":"textbox","id":"sh/3il03alw","slide":15,"text":"FATTI","textPreview":"FATTI","textChars":5,"textLines":1,"bbox":[90,230,250,80]}
+{"kind":"textbox","id":"sh/2hcza54b","slide":15,"text":"tempo e segnali","textPreview":"tempo e segnali","textChars":15,"textLines":1,"bbox":[90,320,250,40]}
+{"kind":"textbox","id":"sh/5ojy9g3i","slide":15,"text":"+","textPreview":"+","textChars":1,"textLines":1,"bbox":[375,260,60,60]}
+{"kind":"textbox","id":"sh/knqh0vmx","slide":15,"text":"CONTESTO","textPreview":"CONTESTO","textChars":8,"textLines":1,"bbox":[470,230,300,80]}
+{"kind":"textbox","id":"sh/i187ul0v","slide":15,"text":"identità e relazioni","textPreview":"identità e relazioni","textChars":20,"textLines":1,"bbox":[470,320,300,40]}
+{"kind":"textbox","id":"sh/j2183q1g","slide":15,"text":"=","textPreview":"=","textChars":1,"textLines":1,"bbox":[815,260,60,60]}
+{"kind":"textbox","id":"sh/43apwbi1","slide":15,"text":"RISPOSTA","textPreview":"RISPOSTA","textChars":8,"textLines":1,"bbox":[910,230,280,80]}
+{"kind":"textbox","id":"sh/54jq5gjm","slide":15,"text":"tracciabile e ripetibile","textPreview":"tracciabile e ripetibile","textChars":24,"textLines":1,"bbox":[910,320,280,40]}
+{"kind":"shape","id":"sh/65s7yl07","slide":15,"bbox":[180,440,920,4]}
+{"kind":"textbox","id":"sh/r6187q1c","slide":15,"text":"Un Digital Twin utile dichiara dove nasce ogni informazione","textPreview":"Un Digital Twin utile dichiara dove nasce ogni informazione","textChars":59,"textLines":1,"bbox":[190,485,900,70]}
+{"kind":"textbox","id":"sh/s7ap0vix","slide":15,"text":"OntlyIndustrial","textPreview":"OntlyIndustrial","textChars":15,"textLines":1,"bbox":[480,600,320,42]}
+{"kind":"notes","id":"nt/um09lu","slide":15,"text":"Chiusura: il Digital Twin nasce da identita stabili, tempo coerente, relazioni esplicite e funzioni che dichiarano come ricaviamo un'informazione. Aprire alle domande."}

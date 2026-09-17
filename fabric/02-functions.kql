@@ -1,0 +1,122 @@
+// OntlyIndustrial / 02 / Stored analytical functions
+// Environment: OntlyIndustrial KQL database.
+// Dependency: 01-eventhouse.kql.
+// All functions accept RunId so multiple demo runs remain isolated.
+
+// This wrapper lets Fabric execute all function definitions in one Run operation.
+.execute database script with (ContinueOnErrors=false) <|
+
+// Demo master data is repeated here intentionally so KQL correlation works even
+// before the Lakehouse shortcut becomes visible. Keep it aligned with the
+// external simulator.yaml and 05-lakehouse-master.sql.
+.create-or-alter function with (folder='OntlyIndustrial/Context', docstring='Canonical package master data for the simulator', skipvalidation=true)
+SimulatorPackageMaster() {
+    datatable(PackageId:string, WeightKg:real) [
+        'P001', 6.0,
+        'P002', 14.0,
+        'P003', 9.0,
+        'P004', 18.0
+    ]
+}
+
+// Motor zones use half-open intervals. A package at 10 m has left C01 and no
+// longer contributes to M02 current.
+.create-or-alter function with (folder='OntlyIndustrial/Context', docstring='Canonical motor zones and nominal current', skipvalidation=true)
+SimulatorMotorTopology() {
+    datatable(MotorId:string, ConveyorId:string, ZoneStartMeters:real, ZoneEndMeters:real, NominalCurrentAmps:real) [
+        'M01', 'C01', 0.0, 5.0, 5.0,
+        'M02', 'C01', 5.0, 10.0, 5.0
+    ]
+}
+
+// Returns the RunId of the newest telemetry record inside the selected window.
+.create-or-alter function with (folder='OntlyIndustrial/Run', docstring='Returns the most recent simulation RunId', skipvalidation=true)
+LatestSimulationRun(window:timespan = 24h) {
+    toscalar(
+        Telemetry
+        | where Timestamp >= ago(window) and isnotempty(RunId)
+        | top 1 by Timestamp desc
+        | project RunId
+    )
+}
+
+// simulationRunId is required by design. Use LatestSimulationRun() at the call
+// site. Requiring it prevents accidental joins across different demo runs.
+.create-or-alter function with (folder='OntlyIndustrial/Telemetry', docstring='Filtered motor current telemetry', skipvalidation=true)
+MotorTelemetryView(simulationRunId:string, window:timespan = 1h) {
+    MotorTelemetry
+    | where Timestamp >= ago(window)
+    | where RunId == simulationRunId
+}
+
+.create-or-alter function with (folder='OntlyIndustrial/Telemetry', docstring='Filtered conveyor speed telemetry', skipvalidation=true)
+ConveyorTelemetryView(simulationRunId:string, window:timespan = 1h) {
+    ConveyorTelemetry
+    | where Timestamp >= ago(window)
+    | where RunId == simulationRunId
+}
+
+.create-or-alter function with (folder='OntlyIndustrial/Telemetry', docstring='Filtered package position telemetry', skipvalidation=true)
+PackageTelemetryView(simulationRunId:string, window:timespan = 1h) {
+    PackageTelemetry
+    | where Timestamp >= ago(window)
+    | where RunId == simulationRunId
+}
+
+// Infers which motor zone contains each package, then joins the motor-current
+// sample from the same run and timestamp. The producer never sends this answer.
+.create-or-alter function with (folder='OntlyIndustrial/Correlation', docstring='Spatial and temporal package-to-motor correlation', skipvalidation=true)
+PackageMotorSamples(simulationRunId:string, window:timespan = 1h) {
+    let positions =
+        PackageTelemetryView(simulationRunId, window)
+        | extend JoinKey=1;
+    let topology =
+        SimulatorMotorTopology()
+        | extend JoinKey=1;
+    let positioned =
+        positions
+        | join kind=inner topology on JoinKey
+        | where PositionMeters >= ZoneStartMeters and PositionMeters < ZoneEndMeters
+    | project RunId, Timestamp, PackageId, PositionMeters, MotorId, ConveyorId;
+    positioned
+    | join kind=inner (MotorTelemetryView(simulationRunId, window)) on RunId, Timestamp, MotorId
+    | project RunId, Timestamp, PackageId, PositionMeters, MotorId, ConveyorId, CurrentAmps
+}
+
+// Collapses the three business facts into one lifecycle row per package and run.
+.create-or-alter function with (folder='OntlyIndustrial/Correlation', docstring='Package lifecycle by simulation run', skipvalidation=true)
+PackageJourney(simulationRunId:string, window:timespan = 1h) {
+    BusinessEvents
+    | where Timestamp >= ago(window)
+    | where RunId == simulationRunId
+    | where EventType in ('PackageEntered', 'PackageExited', 'PackageLoaded')
+    | summarize
+        EnteredAt=minif(Timestamp, EventType == 'PackageEntered'),
+        ExitedAt=minif(Timestamp, EventType == 'PackageExited'),
+        LoadedAt=minif(Timestamp, EventType == 'PackageLoaded'),
+        ConveyorId=take_anyif(TargetId, EventType in ('PackageEntered', 'PackageExited')),
+        TruckId=take_anyif(TargetId, EventType == 'PackageLoaded')
+      by RunId, PackageId=SubjectId
+}
+
+// Returns one row per package and motor traversed. PeakCurrentAmps is the total
+// observed motor current. EstimatedContributionAmps applies the simulator's
+// explicit physical rule (WeightKg * 0.30) to estimate individual contribution.
+.create-or-alter function with (folder='OntlyIndustrial/Correlation', docstring='Observed peak current associated with loaded packages', skipvalidation=true)
+PackageImpactByTruck(truckId:string, simulationRunId:string, window:timespan = 1h) {
+    let loaded =
+        PackageTruckEvents
+        | where Timestamp >= ago(window)
+        | where RunId == simulationRunId
+        | where TruckId == truckId
+        | summarize LoadedAt=min(Timestamp) by RunId, PackageId, TruckId;
+    PackageMotorSamples(simulationRunId, window)
+    | summarize arg_max(CurrentAmps, Timestamp, PositionMeters, ConveyorId) by RunId, PackageId, MotorId
+    | join kind=inner loaded on RunId, PackageId
+    | join kind=leftouter (SimulatorPackageMaster()) on PackageId
+    | extend EstimatedContributionAmps=WeightKg * 0.30
+    | project RunId, PackageId, WeightKg, EstimatedContributionAmps, TruckId, ConveyorId, MotorId,
+        PeakCurrentAmps=CurrentAmps, PositionAtPeakMeters=PositionMeters,
+        PeakAt=Timestamp, LoadedAt
+    | order by EstimatedContributionAmps desc, PeakCurrentAmps desc
+}

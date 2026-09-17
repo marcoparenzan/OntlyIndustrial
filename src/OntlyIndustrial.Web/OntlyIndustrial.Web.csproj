@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <PackageReference Include="Azure.Data.SchemaRegistry" Version="1.4.0" />
+    <PackageReference Include="Azure.Identity" Version="1.21.0" />
+    <PackageReference Include="Azure.Messaging.EventHubs" Version="5.12.2" />
+    <PackageReference Include="Microsoft.Azure.Kusto.Data" Version="14.2.2" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="5.9.0" />
+    <PackageReference Include="YamlDotNet" Version="18.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- PySharp is part of the local experimental ecosystem: scenario definitions run as
+         embedded Python without requiring CPython on the host. -->
+    <ProjectReference Include="..\..\..\..\repos\PySharp\src\PySharpLib\PySharpLib.csproj" />
+    <ProjectReference Include="..\..\..\..\repos\ontly\src\Ontly.Domain\Ontly.Domain\Ontly.Domain.csproj" />
+    <ProjectReference Include="..\..\..\..\repos\ontly\src\Ontly.CSharp\Ontly.CSharp\Ontly.CSharp.csproj" />
+    <ProjectReference Include="..\..\..\..\..\MarcoParenzan\RalfAI\src\RalfAI.Providers\RalfAI.Providers.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+  </PropertyGroup>
+
+</Project>

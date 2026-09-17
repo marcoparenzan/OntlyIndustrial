@@ -1,0 +1,21 @@
+// OntlyIndustrial / 00 / Eventhouse preflight
+// Environment: OntlyIndustrial KQL database.
+// Purpose: inspect existing objects before applying the canonical schema.
+// Safety: read-only. Run each management command as an independent block.
+
+// Inventory existing tables. The canonical set is documented in README.md.
+.show tables
+
+// Run one of these commands separately to inspect a table schema.
+// `.show table <name> schema` without `as json` is not valid KQL syntax.
+.show table Telemetry schema as json
+.show table MotorTelemetry schema as json
+
+// Inventory stored functions. Old inline demo queries are no longer required.
+.show functions
+
+// Inspect ingestion failures before changing Eventstream or update policies.
+.show ingestion failures
+| where FailedOn > ago(24h)
+| project FailedOn, Database, Table, Details, FailureKind
+| order by FailedOn desc

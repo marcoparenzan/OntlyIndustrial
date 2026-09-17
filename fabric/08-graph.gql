@@ -1,0 +1,34 @@
+-- OntlyIndustrial / 08 / Fabric Graph queries
+-- Environment: OntlyIndustrialGraph query editor.
+-- Labels and edge types must match the bindings in 10-fabric-iq-model.md.
+-- Run each MATCH query independently.
+
+-- Static drive topology: two motors drive one conveyor.
+MATCH (m:Motor)-[:drives]->(c:Conveyor)
+RETURN m.MotorId AS motor, c.ConveyorId AS conveyor
+ORDER BY motor;
+
+-- Static route context: all four packages traverse C01.
+MATCH (p:Package)-[:travelsOn]->(c:Conveyor)
+RETURN p.PackageId AS package, p.WeightKg AS weightKg, c.ConveyorId AS conveyor
+ORDER BY package;
+
+-- Event-derived relationship: packages loaded onto T01.
+-- PackageLoadedOnTruck keeps one row per RunId + PackageId + TruckId. Therefore
+-- repeated package/truck pairs are expected after multiple simulation runs.
+-- The graph expresses the complete loadedOn history, while KQL isolates one run.
+MATCH (p:Package)-[:loadedOn]->(t:Truck)
+RETURN p.PackageId AS package, p.WeightKg AS weightKg, t.TruckId AS truck
+ORDER BY weightKg DESC;
+
+-- Full semantic path. possibleMotor expresses topology only. Use KQL for the
+-- time-dependent motor that contained a package at a particular timestamp.
+-- With R complete runs in PackageLoadedOnTruck, this query can return 8 * R
+-- rows: two possible motors, four packages and one loadedOn edge per run.
+MATCH (m:Motor)-[:drives]->(c:Conveyor)<-[:travelsOn]-(p:Package)-[:loadedOn]->(t:Truck)
+RETURN p.PackageId AS package,
+       p.WeightKg AS weightKg,
+       m.MotorId AS possibleMotor,
+       c.ConveyorId AS conveyor,
+       t.TruckId AS truck
+ORDER BY package, possibleMotor;

@@ -1,0 +1,44 @@
+# IndustrialScenario: domain objects and deterministic simulation inputs.
+# This file contains no HMI coordinates and can later move to a worker process.
+id: conveyor-line
+name: Conveyor loading line
+description: Packages cross a two-zone conveyor and are loaded onto truck T01.
+behaviorScript:
+  file: behavior.py
+
+conveyor:
+  id: C01
+  name: Main conveyor
+  lengthMeters: 10
+  nominalSpeedMetersPerSecond: 1.20
+
+motors:
+  - id: M01
+    name: Drive motor 01
+    zoneStartMeters: 0
+    zoneEndMeters: 5
+    nominalCurrentAmps: 5.0
+  - id: M02
+    name: Drive motor 02
+    zoneStartMeters: 5
+    zoneEndMeters: 10
+    nominalCurrentAmps: 5.0
+
+truck:
+  id: T01
+  name: Loading truck
+
+packages:
+  - { id: P001, weightKg: 6.0,  initialPositionMeters: 1.2 }
+  - { id: P002, weightKg: 14.0, initialPositionMeters: 3.8 }
+  - { id: P003, weightKg: 9.0,  initialPositionMeters: 6.4 }
+  - { id: P004, weightKg: 18.0, initialPositionMeters: 8.7 }
+
+relationships:
+  - { subjectId: M01, predicate: drives, objectId: C01 }
+  - { subjectId: M02, predicate: drives, objectId: C01 }
+  - { subjectId: P001, predicate: travelsOn, objectId: C01 }
+  - { subjectId: P002, predicate: travelsOn, objectId: C01 }
+  - { subjectId: P003, predicate: travelsOn, objectId: C01 }
+  - { subjectId: P004, predicate: travelsOn, objectId: C01 }
+

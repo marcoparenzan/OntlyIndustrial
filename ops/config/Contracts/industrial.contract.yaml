@@ -1,0 +1,124 @@
+context: IndustrialSimulation
+namespace: OntlyIndustrial.Contracts
+
+scalars:
+  MessageType:
+    base: string
+    minLength: 1
+  SchemaVersion:
+    base: string
+    minLength: 1
+  RunId:
+    base: string
+    minLength: 1
+  EntityId:
+    base: string
+    minLength: 1
+  EntityName:
+    base: string
+    minLength: 1
+  MetricName:
+    base: string
+    minLength: 1
+  EventType:
+    base: string
+    minLength: 1
+  RelationshipName:
+    base: string
+    minLength: 1
+  EventTimestamp:
+    base: datetime
+  NumericValue:
+    base: double
+  WeightKg:
+    base: double
+    min: 0
+  PositionMeters:
+    base: double
+    min: 0
+  CurrentAmps:
+    base: double
+    min: 0
+  SpeedMetersPerSecond:
+    base: double
+    min: 0
+
+types:
+  ConveyorEntity:
+    kind: model
+    attributes:
+      id: EntityId
+      name: EntityName
+      lengthMeters: PositionMeters
+      nominalSpeedMetersPerSecond: SpeedMetersPerSecond
+  MotorEntity:
+    kind: model
+    attributes:
+      id: EntityId
+      name: EntityName
+      zoneStartMeters: PositionMeters
+      zoneEndMeters: PositionMeters
+      nominalCurrentAmps: CurrentAmps
+  PackageEntity:
+    kind: model
+    attributes:
+      id: EntityId
+      weightKg: WeightKg
+      positionMeters: PositionMeters
+  TruckEntity:
+    kind: model
+    attributes:
+      id: EntityId
+      name: EntityName
+  TelemetryMessage:
+    kind: dto
+    attributes:
+      messageType: MessageType
+      schemaVersion: SchemaVersion
+      runId: RunId
+      timestamp: EventTimestamp
+      entityId: EntityId
+      metric: MetricName
+      value: NumericValue
+  BusinessEventMessage:
+    kind: dto
+    attributes:
+      messageType: MessageType
+      schemaVersion: SchemaVersion
+      runId: RunId
+      timestamp: EventTimestamp
+      eventType: EventType
+      subjectId: EntityId
+      targetId: EntityId
+  RelationshipMessage:
+    kind: dto
+    attributes:
+      messageType: MessageType
+      schemaVersion: SchemaVersion
+      runId: RunId
+      timestamp: EventTimestamp
+      subjectId: EntityId
+      predicate: RelationshipName
+      objectId: EntityId
+  ConfigurationMessage:
+    kind: dto
+    attributes:
+      messageType: MessageType
+      schemaVersion: SchemaVersion
+      runId: RunId
+      timestamp: EventTimestamp
+      entityId: EntityId
+      metric: MetricName
+      value: NumericValue
+      eventType: EventType
+      subjectId: EntityId
+      targetId: EntityId
+      packageId: EntityId
+      weightKg: WeightKg
+      positionMeters: PositionMeters
+      currentAmps: CurrentAmps
+      speedMetersPerSecond: SpeedMetersPerSecond
+      motorId: EntityId
+      conveyorId: EntityId
+      truckId: EntityId
+

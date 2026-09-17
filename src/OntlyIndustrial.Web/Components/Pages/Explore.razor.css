@@ -1,0 +1,119 @@
+.explorer-app {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    background: radial-gradient(circle at 20% 30%, rgb(0 0 0 / .035) 0 1px, transparent 1.5px) 0 0 / 19px 19px, #fff;
+    color: #0a0a0a;
+    font-family: "Segoe Print", "Comic Sans MS", cursive;
+}
+
+.explorer-header {
+    padding: 18px 30px;
+    display: grid;
+    grid-template-columns: 1fr minmax(320px, 42%);
+    gap: 30px;
+    align-items: end;
+    border-bottom: 3px solid #111;
+}
+
+.back-link { color: #111; font: 900 10px "Arial Rounded MT Bold", sans-serif; text-decoration: none; letter-spacing: .08em; }
+.explorer-header h1 { margin: 8px 0 0; font: 900 clamp(29px, 3vw, 48px)/.9 "Arial Rounded MT Bold", sans-serif; }
+.explorer-header h1:focus { outline: none; }
+.explorer-header p { margin: 8px 0 0; font-size: 13px; font-weight: 900; letter-spacing: .08em; }
+.header-question { padding: 12px 18px; border: 3px solid #111; border-radius: 14px 9px 16px 10px; box-shadow: 4px 4px 0 #111; transform: rotate(-.4deg); }
+.header-question span, .section-kicker { display: block; font: 900 9px "Arial Rounded MT Bold", sans-serif; letter-spacing: .12em; }
+.header-question strong { display: block; margin-top: 5px; font: 900 21px "Arial Rounded MT Bold", sans-serif; }
+
+.explorer-toolbar { padding: 9px 30px; display: flex; align-items: end; gap: 12px; border-bottom: 2px solid #111; }
+.explorer-toolbar label { display: grid; gap: 4px; }
+.explorer-toolbar label:first-child { min-width: 370px; }
+.explorer-toolbar label > span { font: 900 8px "Arial Rounded MT Bold", sans-serif; letter-spacing: .1em; }
+.explorer-toolbar select { min-height: 34px; padding: 5px 34px 5px 9px; border: 2px solid #111; border-radius: 7px 10px 8px 6px; background: #fff; font: 900 11px "Arial Rounded MT Bold", sans-serif; }
+.ask-button { min-height: 36px; padding: 7px 18px; border: 2px solid #111; border-radius: 9px 7px 10px 6px; background: #111; color: #fff; box-shadow: 2px 2px 0 #777; font: 900 11px "Arial Rounded MT Bold", sans-serif; cursor: pointer; }
+.ask-button:disabled { opacity: .45; cursor: wait; }
+.connection-state { margin-left: auto; min-height: 34px; display: flex; align-items: center; gap: 7px; font: 900 9px "Arial Rounded MT Bold", sans-serif; }
+.connection-state i { width: 11px; height: 11px; border: 2px solid #111; border-radius: 50%; background: #fff; }
+.connection-state.is-live i { background: #111; }
+
+.run-context { padding: 8px 30px; display: grid; grid-template-columns: minmax(210px,.7fr) minmax(360px,2fr) minmax(90px,.35fr); gap: 18px; border-bottom: 2px solid #111; background: #f4f4f4; }
+.run-context div { min-width: 0; display: grid; gap: 2px; }
+.run-context span { font: 900 8px "Arial Rounded MT Bold", sans-serif; letter-spacing: .1em; }
+.run-context strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 900 11px Consolas, monospace; }
+
+.setup-note, .explorer-error { padding: 8px 30px; display: flex; gap: 14px; border-bottom: 2px solid #111; background: repeating-linear-gradient(-45deg,#fff,#fff 8px,#e7e7e7 8px,#e7e7e7 10px); font-size: 11px; }
+.setup-note strong, .explorer-error strong { font-family: "Arial Rounded MT Bold", sans-serif; }
+.setup-note code { font: 11px Consolas, monospace; }
+.explorer-error { background: #fff; }
+
+.explorer-content { padding: 18px 30px 24px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; }
+.answer-panel, .evidence-panel, .journey-panel, .roles-panel { min-width: 0; border: 3px solid #111; border-radius: 11px 16px 10px 14px; background: #fff; overflow: hidden; }
+.section-kicker { padding: 9px 12px; border-bottom: 2px solid #111; background: #f4f4f4; }
+
+.answer-lead { padding: 18px; display: grid; grid-template-columns: 135px 1fr; gap: 18px; align-items: center; }
+.sprite-frame { height: 125px; border: 2px solid #111; border-radius: 50%; background: repeating-linear-gradient(35deg,#fff,#fff 5px,#ddd 5px,#ddd 6px); position: relative; }
+.sprite-frame > strong { position: absolute; inset: 34px 14px; display: grid; place-items: center; border: 3px solid #111; background: #fff; font: 900 15px "Arial Rounded MT Bold", sans-serif; letter-spacing: .06em; transform: rotate(-3deg); }
+.answer-lead span { font: 900 9px "Arial Rounded MT Bold", sans-serif; letter-spacing: .1em; }
+.answer-lead strong { display: block; font: 900 58px/.9 "Arial Rounded MT Bold", sans-serif; }
+.answer-lead p { margin: 10px 0 0; max-width: 560px; font-size: 14px; line-height: 1.45; }
+.answer-numbers { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid #111; border-bottom: 2px solid #111; }
+.answer-numbers div { padding: 12px; border-right: 2px solid #111; }
+.answer-numbers div:last-child { border-right: 0; }
+.answer-numbers span, .answer-numbers small { display: block; font: 900 8px "Arial Rounded MT Bold", sans-serif; }
+.answer-numbers strong { display: block; margin: 7px 0; font: 900 23px "Arial Rounded MT Bold", sans-serif; }
+.answer-source { padding: 9px 12px; display: flex; flex-wrap: wrap; gap: 8px 18px; font: 900 8px "Arial Rounded MT Bold", sans-serif; }
+.empty-answer { padding: 60px 20px; text-align: center; }
+
+.evidence-panel { display: grid; grid-template-columns: 1fr 1fr; }
+.evidence-panel > .section-kicker { grid-column: 1 / -1; }
+.evidence-card { padding: 12px; border-right: 1px solid #111; border-bottom: 1px solid #111; }
+.evidence-card:nth-of-type(2n) { border-right: 0; }
+.evidence-count-3 .evidence-card:last-child { grid-column: 1 / -1; border-right: 0; }
+.evidence-card header { display: flex; justify-content: space-between; gap: 8px; font: 900 9px "Arial Rounded MT Bold", sans-serif; }
+.evidence-card header span { padding: 2px 5px; border: 1px solid #111; }
+.evidence-card > div { margin-top: 12px; font: 900 18px "Arial Rounded MT Bold", sans-serif; }
+.evidence-card p { min-height: 48px; margin: 7px 0; font-size: 10px; line-height: 1.4; }
+.evidence-card footer { font: 900 8px Consolas, monospace; color: #555; }
+
+.journey-panel { grid-column: 1 / -1; }
+.entity-path { padding: 17px; display: flex; justify-content: center; gap: 10px; align-items: center; }
+.entity-path article { min-height: 88px; padding: 10px; display: grid; border: 2px solid #111; border-radius: 12px 8px 13px 9px; }
+.entity-path article { flex: 1 1 190px; max-width: 330px; }
+.entity-path article span { font: 900 9px "Arial Rounded MT Bold", sans-serif; }
+.entity-path article strong { font: 900 29px "Arial Rounded MT Bold", sans-serif; }
+.entity-path article small { font: 900 8px "Arial Rounded MT Bold", sans-serif; }
+.entity-path > b { font-size: 10px; transform: rotate(-2deg); }
+.path-warning { margin: 0; padding: 10px 16px; border-top: 2px solid #111; font-size: 10px; }
+.path-warning strong { font-family: "Arial Rounded MT Bold", sans-serif; }
+
+.roles-panel { grid-column: 1 / -1; }
+.role-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.role-grid article { padding: 13px; border-right: 2px solid #111; }
+.role-grid article:last-child { border-right: 0; }
+.role-grid strong, .role-grid span { display: block; font-family: "Arial Rounded MT Bold", sans-serif; }
+.role-grid strong { font-size: 11px; }
+.role-grid span { margin-top: 9px; font-size: 14px; }
+.role-grid p { margin: 8px 0 0; font-size: 10px; }
+
+.explorer-footer { margin-top: auto; padding: 7px 30px; display: flex; justify-content: space-between; border-top: 3px solid #111; font: 900 8px "Arial Rounded MT Bold", sans-serif; letter-spacing: .05em; }
+
+@media (max-width: 980px) {
+    .explorer-header, .explorer-content { grid-template-columns: 1fr; }
+    .explorer-toolbar { align-items: stretch; flex-wrap: wrap; }
+    .connection-state { margin-left: 0; }
+    .journey-panel, .roles-panel { grid-column: 1; }
+    .entity-path { flex-direction: column; align-items: stretch; }
+    .entity-path article { max-width: none; }
+    .entity-path > b { text-align: center; }
+}
+
+@media (max-width: 650px) {
+    .explorer-header, .explorer-toolbar, .explorer-content { padding-left: 14px; padding-right: 14px; }
+    .explorer-toolbar label:first-child { min-width: 100%; }
+    .answer-numbers, .role-grid, .evidence-panel { grid-template-columns: 1fr 1fr; }
+    .answer-lead { grid-template-columns: 95px 1fr; }
+    .answer-lead strong { font-size: 42px; }
+    .role-grid article:nth-child(2) { border-right: 0; }
+    .explorer-footer span { display: none; }
+    .run-context { padding-left: 14px; padding-right: 14px; grid-template-columns: 1fr; }
+}

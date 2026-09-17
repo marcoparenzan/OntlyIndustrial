@@ -1,0 +1,296 @@
+@page "/"
+@rendermode InteractiveServer
+@implements IDisposable
+@using System.Globalization
+@using OntlyIndustrial.Fabric
+@using OntlyIndustrial.Scenarios
+@inject FabricEventPublisher FabricPublisher
+@inject SimulationRuntime Simulation
+@inject ScenarioCatalog Catalog
+
+<PageTitle>Ontly Industrial · Digital Twin</PageTitle>
+
+<div class="comic-app">
+    <header class="comic-header">
+        <div class="comic-wordmark">
+            <h1>ONTLY INDUSTRIAL</h1>
+            <p>SAME DATA. MORE MEANING.</p>
+        </div>
+        <div class="comic-promise">REAL ASSETS.<br />REAL DATA.<br />REAL CONTEXT.</div>
+        <div class="comic-logo"><strong>ONTLY</strong><span>INDUSTRIAL IoT</span><small>WITH COMMON SENSE</small></div>
+    </header>
+
+    <nav class="comic-toolbar">
+        <div class="comic-tabs">
+            <button class="comic-tab @(IsConfiguration ? "is-active" : null)" @onclick="() => IsConfiguration = true">CONFIGURATION</button>
+            <button class="comic-tab @(!IsConfiguration ? "is-active" : null)" @onclick="() => IsConfiguration = false">DIGITAL TWIN</button>
+            <a class="comic-tab" href="/explore">EXPLORE FABRIC</a>
+            <a class="comic-tab" href="/chat">ASK RALF</a>
+        </div>
+        <div class="run-status">
+            <span class="status-dot @(Simulation.IsRunning ? "is-live" : null)"></span>
+            <strong>@(Simulation.IsRunning ? "LIVE" : "STOPPED")</strong>
+            <span>RUN @ShortRunId</span>
+            <time>@Snapshot.Timestamp.ToString("HH:mm:ss", CultureInfo.InvariantCulture)</time>
+        </div>
+        @if (!IsConfiguration)
+        {
+            <div class="comic-actions">
+                <button class="comic-button primary" @onclick="ToggleSimulation">@(Simulation.IsRunning ? "STOP" : "START")</button>
+                <button class="comic-button" disabled="@(!FabricPublisher.IsConfigured)" @onclick="SendCurrentSnapshot">SEND SNAPSHOT</button>
+            </div>
+        }
+    </nav>
+
+    @if (!string.IsNullOrWhiteSpace(SimulationError ?? Simulation.LastError ?? ConfigurationError))
+    {
+        <div class="comic-error">@(SimulationError ?? Simulation.LastError ?? ConfigurationError)</div>
+    }
+
+    @if (IsConfiguration)
+    {
+        <main class="configuration-board">
+            <section class="configuration-copy">
+                <div>
+                    <p class="eyebrow">EVENT HUBS / SCHEMA REGISTRY</p>
+                    <h2>Teach the stream what the data means.</h2>
+                    <p>Registra il contratto JSON oppure invia un record completo per inizializzare e verificare la sorgente Eventstream.</p>
+                </div>
+                <div class="configuration-facts">
+                    <div><span>GROUP</span><strong>OntlyIndustrial</strong></div>
+                    <div><span>SCHEMA</span><strong>OntlyIndustrialEvent</strong></div>
+                    <div><span>EVENT HUB</span><strong>@(FabricPublisher.IsConfigured ? "CONNECTED" : "NOT CONFIGURED")</strong></div>
+                </div>
+                <div class="comic-actions">
+                    <button class="comic-button primary" disabled="@(!FabricPublisher.IsSchemaRegistryConfigured)" @onclick="PublishSchema">PUBLISH SCHEMA</button>
+                    <button class="comic-button" disabled="@(!FabricPublisher.IsConfigured)" @onclick="SendConfigurationMessage">SEND CONFIGURATION</button>
+                    @if (SchemaPublished) { <span class="success-message">SCHEMA REGISTERED ✓</span> }
+                    @if (ConfigurationMessageSent) { <span class="success-message">MESSAGE SENT ✓</span> }
+                </div>
+            </section>
+            <section class="contract-panel">
+                <div class="panel-heading"><strong>MESSAGE CONTRACT</strong><span>JSON / 1.1</span></div>
+                <pre>{
+  "MessageType": "Configuration",
+  "SchemaVersion": "1.1",
+  "RunId": "20260913T120000123Z",
+  "Timestamp": "datetime",
+  "EntityId": "string",
+  "Metric": "string",
+  "Value": "real",
+  "EventType": "string | null",
+  "SubjectId": "string | null",
+  "TargetId": "string | null",
+  "PackageId": "string | null",
+  "WeightKg": "real | null",
+  "PositionMeters": "real | null",
+  "CurrentAmps": "real | null",
+  "SpeedMetersPerSecond": "real | null",
+  "MotorId": "string | null",
+  "ConveyorId": "string | null",
+  "TruckId": "string | null"
+}</pre>
+            </section>
+        </main>
+    }
+    else
+    {
+        <main class="twin-dashboard" style="@HmiAssetStyle">
+            <section class="twin-stage">
+                <div class="stage-heading">
+                    <div class="scene-heading">
+                        <span>HMI SCENE</span>
+                        <select class="scene-selector" value="@SelectedSceneId" @onchange="SelectHmiScene" aria-label="Select HMI scene">
+                            @foreach (var scene in HmiScenes)
+                            {
+                                <option value="@scene.Id">@scene.Name</option>
+                            }
+                        </select>
+                        <strong>@CurrentScene.AssetLabel</strong>
+                    </div>
+                    <div class="stage-kpis">
+                        <span>SPEED <b>@Snapshot.ConveyorSpeed.ToString("0.00") m/s</b></span>
+                        <span>IN MOTION <b>@PackagesInMotion</b></span>
+                        <span>PEAK <b>@PeakCurrent.ToString("0.0") A</b></span>
+                    </div>
+                </div>
+
+                <div class="factory-scene scene-@SelectedSceneId" style="@SceneStyle">
+                    <div class="motor-unit motor-one" @onclick='() => Select("M01")'>
+                        <div class="data-balloon"><strong>MOTOR M01</strong><span>Current: @MotorCurrent("M01").ToString("0.0") A</span><span>Status: @(Simulation.IsRunning ? "Running" : "Ready")</span></div>
+                        <div class="sprite sprite-motor @(SelectedId == "M01" ? "selected" : null)" style="@SpriteStyle(Visual("motor", "M01"))"></div>
+                    </div>
+                    <div class="motor-unit motor-two" @onclick='() => Select("M02")'>
+                        <div class="data-balloon"><strong>MOTOR M02</strong><span>Current: @MotorCurrent("M02").ToString("0.0") A</span><span>Status: @(Simulation.IsRunning ? "Running" : "Ready")</span></div>
+                        <div class="sprite sprite-motor @(SelectedId == "M02" ? "selected" : null)" style="@SpriteStyle(Visual("motor", "M02"))"></div>
+                    </div>
+
+                    <button class="conveyor-unit" aria-label="Select conveyor C01" @onclick='() => Select("C01")'>
+                        <span class="sprite sprite-conveyor @(SelectedId == "C01" ? "selected" : null)" style="@SpriteStyle(Visual("conveyor"))"></span>
+                        <b>CONVEYOR C01</b>
+                    </button>
+
+                    @foreach (var package in Snapshot.Packages)
+                    {
+                        <button class="package-unit" style="@PackageStyle(package)" aria-label="Select package @package.Id" @onclick="() => Select(package.Id)">
+                            <span>@package.Id</span>
+                            <i class="sprite sprite-package @(SelectedId == package.Id ? "selected" : null)" style="@SpriteStyle(Visual("collection"))"></i>
+                        </button>
+                    }
+
+                    <button class="truck-unit" aria-label="Select truck T01" @onclick='() => Select("T01")'>
+                        <b>TRUCK T01</b>
+                        <span class="sprite sprite-truck @(SelectedId == "T01" ? "selected" : null)" style="@SpriteStyle(Visual("truck"))"></span>
+                    </button>
+
+                    <div class="distance-scale"><span>0 m</span><span>5 m</span><span>10 m</span></div>
+                </div>
+            </section>
+
+            <aside class="twin-inspector">
+                <div class="panel-heading"><strong>SELECTED: @SelectedKind @SelectedId</strong><span>LIVE</span></div>
+                @if (SelectedAsset is null)
+                {
+                    <div class="empty-state"><strong>SELECT AN ASSET</strong><p>Esplora proprietà, telemetria e relazioni.</p></div>
+                }
+                else
+                {
+                    <div class="selected-summary">
+                        <span class="sprite @SelectedSpriteClass"></span>
+                        <div>@foreach (var property in SelectedProperties) { <p><span>@property.Key</span><strong>@property.Value</strong></p> }</div>
+                    </div>
+                    <section class="inspector-section">
+                        <h2>RELATIONS</h2>
+                        @if (!SelectedRelationships.Any()) { <p class="muted">No direct relationships.</p> }
+                        @foreach (var link in SelectedRelationships) { <p class="relation"><b>@link.SubjectId</b><span>— @link.Predicate →</span><b>@link.ObjectId</b></p> }
+                    </section>
+                    <section class="inspector-section">
+                        <h2>CURRENT CONTEXT</h2>
+                        @if (!SelectedTelemetry.Any()) { <p class="muted">Master data · no telemetry.</p> }
+                        @foreach (var item in SelectedTelemetry) { <p class="reading"><span>@item.Metric</span><strong>@item.Value.ToString("0.00")</strong><small>NOW</small></p> }
+                    </section>
+                }
+                <div class="meaning-note">SAME DATA.<br /><strong>MORE MEANING.</strong></div>
+            </aside>
+        </main>
+    }
+
+    <footer class="comic-footer"><span>ONTLY INDUSTRIAL · FABRIC · REAL-TIME INTELLIGENCE · DIGITAL TWIN · ONTOLOGY · GRAPH</span><strong>LESS DASHBOARDS. MORE ANSWERS.</strong></footer>
+</div>
+
+@code {
+    private TwinSnapshot Snapshot => Simulation.Snapshot;
+    private string? SelectedId = "P001";
+    private bool IsConfiguration;
+    private bool SchemaPublished;
+    private bool ConfigurationMessageSent;
+    private string? ConfigurationError;
+    private string? SimulationError;
+    private string SelectedSceneId = string.Empty;
+    private HmiFrame CurrentHmiFrame = HmiFrame.Empty;
+    private HmiLayoutPackage Hmi => Catalog.DefaultLayout;
+    private IReadOnlyList<HmiSceneDefinition> HmiScenes => Hmi.Definition.Scenes;
+    private HmiSceneDefinition CurrentScene => HmiScenes.First(scene => scene.Id == SelectedSceneId);
+
+    // YAML owns the coordinates. These CSS variables remain visible in browser
+    // dev tools, making manual X/Y adjustments immediate and predictable.
+    private string SceneStyle
+    {
+        get
+        {
+            var conveyor = Visual("conveyor");
+            var motor1 = Visual("motor", "M01");
+            var motor2 = Visual("motor", "M02");
+            var packages = Visual("collection");
+            var truck = Visual("truck");
+            var ruler = Visual("ruler");
+            return string.Join(';',
+                Css("conveyor", conveyor.Boundary),
+                Css("motor-1", motor1.Boundary),
+                Css("motor-2", motor2.Boundary),
+                Css("package", packages.Boundary),
+                Css("truck", truck.Boundary),
+                Css("scale", ruler.Boundary));
+        }
+    }
+    private string HmiAssetStyle => $"--scene-sprite:url('{Hmi.AssetUrl(Visual("conveyor").Asset)}')";
+
+    private string ShortRunId => Snapshot.RunId.Length > 12 ? $"…{Snapshot.RunId[^12..]}" : Snapshot.RunId;
+    private int PackagesInMotion => Snapshot.Packages.Count(package => package.PositionMeters < Snapshot.Conveyor.LengthMeters);
+    private double PeakCurrent => Snapshot.MotorCurrents.Values.DefaultIfEmpty(0).Max();
+    private Package? SelectedPackage => Snapshot.Packages.FirstOrDefault(package => package.Id == SelectedId);
+    private Motor? SelectedPackageMotor => SelectedPackage is null ? null : MotorZoneResolver.DetermineMotor(SelectedPackage, Snapshot.Motors, Snapshot.Conveyor);
+    private double MotorCurrent(string id) => Snapshot.MotorCurrents.GetValueOrDefault(id);
+    private double PackageLeft(Package package) =>
+        CurrentHmiFrame.Visuals.TryGetValue(package.Id, out var visual)
+            ? visual.X
+            : Visual("collection").Boundary.X;
+
+    private string PackageStyle(Package package)
+    {
+        var template = Visual("collection");
+        return $"{Css("package", template.Boundary)};--package-x:{Percent(PackageLeft(package))}";
+    }
+
+    private object? SelectedAsset => Snapshot.Packages.FirstOrDefault(package => package.Id == SelectedId) as object
+        ?? Snapshot.Motors.FirstOrDefault(motor => motor.Id == SelectedId) as object
+        ?? (SelectedId == Snapshot.Truck.Id ? Snapshot.Truck as object : null)
+        ?? (SelectedId == Snapshot.Conveyor.Id ? Snapshot.Conveyor as object : null);
+
+    private string SelectedKind => SelectedAsset switch { Package => "PACKAGE", Motor => "MOTOR", Truck => "TRUCK", Conveyor => "CONVEYOR", _ => "ASSET" };
+    private string SelectedSpriteClass => SelectedAsset switch { Package => "sprite-package", Motor => "sprite-motor", Truck => "sprite-truck", Conveyor => "sprite-conveyor", _ => "sprite-package" };
+
+    private IEnumerable<KeyValuePair<string, string>> SelectedProperties => SelectedAsset switch
+    {
+        Package package => new[] { new KeyValuePair<string, string>("Weight", $"{package.WeightKg:0.0} kg"), new("Position", $"{package.PositionMeters:0.00} m"), new("Status", package.PositionMeters < Snapshot.Conveyor.LengthMeters ? "Moving" : "Loaded"), new("Current motor", MotorZoneResolver.DetermineMotor(package, Snapshot.Motors, Snapshot.Conveyor)?.Id ?? "none") },
+        Motor motor => new[] { new KeyValuePair<string, string>("Zone", $"{motor.ZoneStartMeters:0}-{motor.ZoneEndMeters:0} m"), new("Nominal", $"{motor.NominalCurrentAmps:0.0} A"), new("Current", $"{MotorCurrent(motor.Id):0.00} A"), new("Status", Simulation.IsRunning ? "Running" : "Ready") },
+        Conveyor conveyor => new[] { new KeyValuePair<string, string>("Length", $"{conveyor.LengthMeters:0} m"), new("Speed", $"{Snapshot.ConveyorSpeed:0.00} m/s"), new("Packages", PackagesInMotion.ToString(CultureInfo.InvariantCulture)) },
+        Truck => new[] { new KeyValuePair<string, string>("Status", PackagesInMotion == 0 ? "Loaded" : "Receiving"), new("Destination", "Loading bay") },
+        _ => []
+    };
+
+    private IEnumerable<TelemetryPoint> SelectedTelemetry => Snapshot.Telemetry.Where(item => item.EntityId == SelectedId);
+    private IEnumerable<TwinRelationship> SelectedRelationships => Snapshot.Relationships.Where(item => item.SubjectId == SelectedId || item.ObjectId == SelectedId);
+
+    protected override void OnInitialized()
+    {
+        SelectedSceneId = HmiScenes[0].Id;
+        UpdateHmiFrame();
+        Simulation.Changed += OnSimulationChanged;
+    }
+    private async Task PublishSchema() { try { ConfigurationError = null; await FabricPublisher.PublishSchemaDefinitionAsync(); SchemaPublished = FabricPublisher.IsSchemaRegistryConfigured; } catch (Exception exception) { ConfigurationError = exception.Message; } }
+    private async Task SendConfigurationMessage() { try { ConfigurationError = null; ConfigurationMessageSent = false; await Simulation.SendConfigurationMessageAsync(); ConfigurationMessageSent = true; } catch (Exception exception) { ConfigurationError = exception.Message; } }
+    private void ToggleSimulation() { SimulationError = null; if (Simulation.IsRunning) Simulation.Stop(); else Simulation.Start(); }
+    private async Task SendCurrentSnapshot() { try { SimulationError = null; await Simulation.SendCurrentSnapshotAsync(); } catch (Exception exception) { SimulationError = exception.Message; } }
+    private void OnSimulationChanged() => _ = InvokeAsync(() => { UpdateHmiFrame(); StateHasChanged(); });
+    private void SelectHmiScene(ChangeEventArgs args)
+    {
+        SelectedSceneId = args.Value?.ToString() ?? HmiScenes[0].Id;
+        UpdateHmiFrame();
+    }
+    private void UpdateHmiFrame() => CurrentHmiFrame = Hmi.Behavior(new HmiScriptContext
+    {
+        Layout = Hmi.Definition,
+        Scene = CurrentScene,
+        Snapshot = Snapshot,
+        Visuals = CurrentScene.Visuals,
+        Panels = CurrentScene.Panels
+    });
+    private HmiVisualDefinition Visual(string kind, string? entityId = null) => CurrentScene.Visuals.First(item =>
+        item.Kind.Equals(kind, StringComparison.OrdinalIgnoreCase) &&
+        (entityId is null || item.EntityId.Equals(entityId, StringComparison.OrdinalIgnoreCase)));
+    private static string Css(string prefix, HmiBoundaryDefinition boundary) => string.Join(';',
+        $"--{prefix}-x:{Percent(boundary.X)}", $"--{prefix}-y:{Percent(boundary.Y)}",
+        $"--{prefix}-width:{Percent(boundary.Width)}", $"--{prefix}-height:{Percent(boundary.Height)}",
+        $"--{prefix}-anchor-x:{Percent(-boundary.Anchor.X)}", $"--{prefix}-anchor-y:{Percent(-boundary.Anchor.Y)}");
+    private static string SpriteStyle(HmiVisualDefinition visual)
+    {
+        var sprite = visual.Sprite;
+        var x = sprite.Columns <= 1 ? 0 : sprite.Column * 100d / (sprite.Columns - 1);
+        var y = sprite.Rows <= 1 ? 0 : sprite.Row * 100d / (sprite.Rows - 1);
+        return $"background-size:{sprite.Columns * 100}% {sprite.Rows * 100}%;background-position:{Percent(x)} {Percent(y)}";
+    }
+    private static string Percent(double value) => $"{value.ToString("0.###", CultureInfo.InvariantCulture)}%";
+    private void Select(string id) => SelectedId = id;
+    public void Dispose() => Simulation.Changed -= OnSimulationChanged;
+}
