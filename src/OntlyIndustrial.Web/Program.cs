@@ -15,6 +15,18 @@ builder.Configuration.AddJsonFile(
     Path.Combine(configurationRoot, "appsettings.json"),
     optional: false,
     reloadOnChange: true);
+// Reuse Ralf's external configuration convention without copying AI credentials here.
+var ralfConfigurationPath = Environment.GetEnvironmentVariable("RALFAI_CONFIG_PATH");
+if (!string.IsNullOrWhiteSpace(ralfConfigurationPath))
+{
+    builder.Configuration.AddJsonFile(
+        Path.GetFullPath(ralfConfigurationPath),
+        optional: false,
+        reloadOnChange: false);
+}
+// Ralf-prefixed and standard deployment secrets override JSON configuration.
+builder.Configuration.AddEnvironmentVariables("RALFAI_");
+builder.Configuration.AddEnvironmentVariables();
 
 // Add services to the container.
 builder.Services.AddRazorComponents()

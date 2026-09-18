@@ -16,10 +16,6 @@ file remains at high resolution. The browser crops it through the `sprite-*`
 classes in `Styles/tailwind.css`. The atlas path comes from the external HMI
 package's `layout.yaml`.
 
-Historical copies `ontly-industrial-sprites-v1.png` and `v2.png` remain beside
-the current atlas for comparison. The HMI uses only the file referenced by the
-layout's `asset` field. No spritesheet lives in `wwwroot`.
-
 Characters in the second row remain available for slides or future narrative
 scenes, but the current operational HMI does not render them.
 

@@ -26,14 +26,17 @@ public sealed class IndustrialChatService
         try
         {
             (_chat, _modelId) = ChatClientFactory.Create(configuration, "industrial");
+            ConfigurationStatus = $"Ralf is connected through model '{_modelId}'.";
         }
         catch (Exception exception)
         {
-            logger.LogWarning(exception, "RalfAI provider not configured; chat uses deterministic question matching.");
+            ConfigurationStatus = GetConfigurationStatus(exception);
+            logger.LogWarning(exception, "RalfAI provider is unavailable: {ConfigurationStatus} The chat uses deterministic question matching.", ConfigurationStatus);
         }
     }
 
     public bool IsAiConfigured => _chat is not null;
+    public string ConfigurationStatus { get; } = "Ralf provider initialization has not completed.";
 
     public async Task<IndustrialChatReply> AskAsync(
         string text,
@@ -90,6 +93,15 @@ public sealed class IndustrialChatService
         if (normalized.Contains("motore") || normalized.Contains("motor") || normalized.Contains("picco")) return "motor-peak";
         return "package-impact";
     }
+
+    private static string GetConfigurationStatus(Exception exception) => exception.Message switch
+    {
+        "AzureAIFoundry:Endpoint missing" => "AzureAIFoundry:Endpoint is missing.",
+        "AzureAIFoundry:ApiKey missing" => "AzureAIFoundry:ApiKey is missing.",
+        "OpenAI:ApiKey missing" => "OpenAI:ApiKey is missing.",
+        "Anthropic:ApiKey missing" => "Anthropic:ApiKey is missing.",
+        _ => "The configured AI provider could not be initialized. See the server log for details."
+    };
 
     private const string DefaultPrompt = "Sei Ralf, l'interlocutore dell'Industrial Explorer. Non inventare misure, entità, relazioni o causalità.";
 }

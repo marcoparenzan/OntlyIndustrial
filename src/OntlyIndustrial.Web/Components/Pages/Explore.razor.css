@@ -53,9 +53,10 @@
 .answer-lead { padding: 18px; display: grid; grid-template-columns: 135px 1fr; gap: 18px; align-items: center; }
 .sprite-frame { height: 125px; border: 2px solid #111; border-radius: 50%; background: repeating-linear-gradient(35deg,#fff,#fff 5px,#ddd 5px,#ddd 6px); position: relative; }
 .sprite-frame > strong { position: absolute; inset: 34px 14px; display: grid; place-items: center; border: 3px solid #111; background: #fff; font: 900 15px "Arial Rounded MT Bold", sans-serif; letter-spacing: .06em; transform: rotate(-3deg); }
-.answer-lead span { font: 900 9px "Arial Rounded MT Bold", sans-serif; letter-spacing: .1em; }
-.answer-lead strong { display: block; font: 900 58px/.9 "Arial Rounded MT Bold", sans-serif; }
-.answer-lead p { margin: 10px 0 0; max-width: 560px; font-size: 14px; line-height: 1.45; }
+.answer-identity { min-width: 0; }
+.answer-identity > span { font: 900 9px "Arial Rounded MT Bold", sans-serif; letter-spacing: .1em; }
+.answer-identity > strong { display: block; overflow-wrap: anywhere; font: 900 58px/.9 "Arial Rounded MT Bold", sans-serif; }
+.answer-identity > p { margin: 10px 0 0; max-width: 560px; font-size: 14px; line-height: 1.45; }
 .answer-numbers { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid #111; border-bottom: 2px solid #111; }
 .answer-numbers div { padding: 12px; border-right: 2px solid #111; }
 .answer-numbers div:last-child { border-right: 0; }
@@ -112,7 +113,7 @@
     .explorer-toolbar label:first-child { min-width: 100%; }
     .answer-numbers, .role-grid, .evidence-panel { grid-template-columns: 1fr 1fr; }
     .answer-lead { grid-template-columns: 95px 1fr; }
-    .answer-lead strong { font-size: 42px; }
+    .answer-identity > strong { font-size: 42px; }
     .role-grid article:nth-child(2) { border-right: 0; }
     .explorer-footer span { display: none; }
     .run-context { padding-left: 14px; padding-right: 14px; grid-template-columns: 1fr; }

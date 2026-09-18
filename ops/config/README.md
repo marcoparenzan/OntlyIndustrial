@@ -19,6 +19,13 @@ the `Ontly.Generators` analyzer.
    client secrets.
 6. Restart the application after changing any definition.
 
+For Ralf, populate the `AzureAIFoundry` placeholders or set
+`AzureAIFoundry__Endpoint`, `AzureAIFoundry__ApiKey`, and
+`AzureAIFoundry__Models__industrial__ModelId` as environment variables. An
+existing Ralf configuration can instead be reused by setting
+`RALFAI_CONFIG_PATH` to its absolute path; no AI secret then needs to be copied
+into this configuration root.
+
 When the contract shape changes, update this template and the external copy,
 then rebuild before restarting. The generated CLR domain comes from this copy;
 the active external copy provides runtime boundary validation.

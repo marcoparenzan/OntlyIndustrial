@@ -46,10 +46,11 @@ $(configFolder)\
    `AdditionalFiles` input and generates the core domain records and scalars.
 2. ASP.NET reads the local configuration and resolves the external root.
 3. The Web application adds `$(configFolder)\appsettings.json` to the application configuration.
-4. `ScenarioCatalog` deserializes every `simulator.yaml` and `layout.yaml` file.
-5. PySharp runs definition scripts without CPython. The layout currently remains a C# script.
-6. Ontly loads the active external contract and validates the Event Hub boundary.
-7. The server publishes only the `assets` subfolders of HMI layouts.
+4. Environment variables are loaded again so deployed secrets can override external JSON values.
+5. `ScenarioCatalog` deserializes every `simulator.yaml` and `layout.yaml` file.
+6. PySharp runs definition scripts without CPython. The layout currently remains a C# script.
+7. Ontly loads the active external contract and validates the Event Hub boundary.
+8. The server publishes only the `assets` subfolders of HMI layouts.
 
 YAML, scripts, and Fabric configuration remain server-side. Changes to scenarios,
 layouts, scripts, or Fabric options require an application restart.
@@ -66,8 +67,11 @@ the external contract cannot change already compiled CLR types.
 
 ## Ralf chat
 
-The `/chat` page uses `RalfAI.Providers`. Its settings live in the same external
-`appsettings.json`. Example for Azure AI Foundry:
+The `/chat` page uses the `RalfAI.Providers` package directly. The host first
+reads the AI settings from the OntlyIndustrial external `appsettings.json`. If
+`RALFAI_CONFIG_PATH` points to an existing Ralf configuration file, that file is
+loaded afterward and can provide the same settings without copying credentials.
+Example for Azure AI Foundry:
 
 ```json
 {
@@ -82,8 +86,16 @@ The `/chat` page uses `RalfAI.Providers`. Its settings live in the same external
 }
 ```
 
-The prompt is stored in `Chat/system-prompt.md`. Without an AI provider, the UI
-shows `DETERMINISTIC FALLBACK`: questions still work without AI generation.
+The prompt is stored in `Chat/system-prompt.md`. The Ralf client is created by
+the `RalfAI.Providers` NuGet package. Without an AI provider, the UI shows
+`DETERMINISTIC FALLBACK`: questions still work without AI generation. Hovering
+that status shows a safe diagnostic for missing required settings.
+
+The equivalent environment-variable names are `AIProvider`,
+`AzureAIFoundry__Endpoint`, `AzureAIFoundry__ApiKey`, and
+`AzureAIFoundry__Models__industrial__ModelId`. Ralf-prefixed variants such as
+`RALFAI_AzureAIFoundry__ApiKey` are also supported. Environment variables take
+precedence over the JSON files.
 
 ## Industrial Explorer
 
@@ -126,7 +138,7 @@ environment variables or a secret store for `AzureClientSecret` and
 
 ## Precedence
 
-The external Fabric block is added after the local `appsettings.json`, so it
-overrides matching keys. In the current setup it is also added after standard
-environment variables. For production, add environment variables again after
-the external file or integrate an explicit secret provider.
+The OntlyIndustrial external configuration is added after the local
+`appsettings.json`. A file referenced by `RALFAI_CONFIG_PATH` is then added for
+AI settings. `RALFAI_`-prefixed and standard environment variables are loaded
+last, allowing production secrets to remain outside all JSON files.

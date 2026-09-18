@@ -103,10 +103,10 @@ so this domain change does not alter the Eventstream contract.
 ## Local startup
 
 Prerequisites: .NET SDK 10, the local NuGet feed containing
-`Ontly.Domain`, `Ontly.CSharp`, and `Ontly.Generators` version `0.1.0`, plus the
-PySharp and RalfAI repositories at the sibling paths used by `ProjectReference`.
-Ontly is consumed only through packages; its Roslyn analyzer generates the core
-domain during the build.
+`Ontly.Domain`, `Ontly.CSharp`, and `Ontly.Generators` version `0.1.0`, and
+`RalfAI.Providers` version `1.0.0`, plus the PySharp repository at the sibling
+path used by `ProjectReference`. Ontly and Ralf are consumed through packages;
+the Ontly Roslyn analyzer generates the core domain during the build.
 
 ```powershell
 dotnet restore

@@ -23,7 +23,7 @@
             </select>
         </label>
         <label><span>TRUCK</span><select @bind="TruckId" disabled="@Busy"><option>T01</option></select></label>
-        <div class="ralf-state"><i></i>@(ChatService.IsAiConfigured ? "RALF CONNECTED" : "DETERMINISTIC FALLBACK")</div>
+        <div class="ralf-state" title="@ChatService.ConfigurationStatus"><i></i>@(ChatService.IsAiConfigured ? "RALF CONNECTED" : "DETERMINISTIC FALLBACK")</div>
     </section>
 
     <main>

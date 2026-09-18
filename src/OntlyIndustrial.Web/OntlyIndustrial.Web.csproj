@@ -9,6 +9,7 @@
     <PackageReference Include="Ontly.CSharp" Version="0.1.0" />
     <PackageReference Include="Ontly.Domain" Version="0.1.0" />
     <PackageReference Include="Ontly.Generators" Version="0.1.0" PrivateAssets="all" />
+    <PackageReference Include="RalfAI.Providers" Version="1.0.0" />
     <PackageReference Include="YamlDotNet" Version="18.1.0" />
   </ItemGroup>
 
@@ -16,7 +17,6 @@
     <!-- PySharp is part of the local experimental ecosystem: scenario definitions run as
          embedded Python without requiring CPython on the host. -->
     <ProjectReference Include="..\..\..\..\repos\PySharp\src\PySharpLib\PySharpLib.csproj" />
-    <ProjectReference Include="..\..\..\..\..\MarcoParenzan\RalfAI\src\RalfAI.Providers\RalfAI.Providers.csproj" />
   </ItemGroup>
 
   <ItemGroup>
