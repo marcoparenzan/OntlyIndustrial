@@ -4,7 +4,11 @@ using RalfAI.Providers;
 
 namespace OntlyIndustrial.Web.Exploration;
 
-public sealed record IndustrialChatReply(string Text, ExplorerAnswer? Evidence, string QuestionId, string ModelId);
+public sealed record IndustrialChatReply(
+    string Text,
+    IReadOnlyList<ExplorerAnswer> Evidence,
+    string Mode,
+    string ModelId);
 
 public sealed class IndustrialChatService
 {
@@ -44,44 +48,75 @@ public sealed class IndustrialChatService
         string truckId,
         CancellationToken cancellationToken = default)
     {
-        var questionId = _chat is null
-            ? MatchLocally(text)
-            : await ClassifyAsync(text, cancellationToken);
+        if (_chat is null)
+            return await AskWithDeterministicFallbackAsync(text, runId, truckId, cancellationToken);
 
-        var evidence = await _explorer.AskAsync(questionId, runId, truckId, cancellationToken);
-        if (evidence is null)
-            return new("Non trovo evidenze per il run selezionato.", null, questionId, _modelId);
+        var evidence = await GatherEvidenceAsync(runId, truckId, cancellationToken);
+        if (evidence.Count == 0)
+            return new("Non trovo evidenze per il run selezionato.", evidence, "open-grounded", _modelId);
 
-        var answer = _chat is null
-            ? evidence.Narrative
-            : await ExplainAsync(text, evidence, cancellationToken);
-
-        return new(answer, evidence, questionId, _modelId);
+        var answer = await AnswerOpenQuestionAsync(text, runId, truckId, evidence, cancellationToken);
+        return new(answer, evidence, "open-grounded", _modelId);
     }
 
-    private async Task<string> ClassifyAsync(string text, CancellationToken cancellationToken)
+    private async Task<IndustrialChatReply> AskWithDeterministicFallbackAsync(
+        string text,
+        string runId,
+        string truckId,
+        CancellationToken cancellationToken)
     {
-        var choices = string.Join('\n', _explorer.Questions.Select(q => $"{q.Id}: {q.Prompt}"));
-        var response = await _chat!.GetResponseAsync(
-            $"{_systemPrompt}\n\nDomande disponibili:\n{choices}\n\nDomanda utente: {text}\n\nRispondi solo con l'id.",
-            cancellationToken: cancellationToken);
-        var id = response.Text.Trim().Trim('`', '"', '\'', '.', ' ');
-        return _explorer.Questions.Any(q => q.Id.Equals(id, StringComparison.OrdinalIgnoreCase))
-            ? id
-            : MatchLocally(text);
+        var questionId = MatchLocally(text);
+        var evidence = await _explorer.AskAsync(questionId, runId, truckId, cancellationToken);
+        return evidence is null
+            ? new("Non trovo evidenze per il run selezionato.", [], $"fallback:{questionId}", _modelId)
+            : new(evidence.Narrative, [evidence], $"fallback:{questionId}", _modelId);
     }
 
-    private async Task<string> ExplainAsync(string text, ExplorerAnswer evidence, CancellationToken cancellationToken)
+    private async Task<IReadOnlyList<ExplorerAnswer>> GatherEvidenceAsync(
+        string runId,
+        string truckId,
+        CancellationToken cancellationToken)
+    {
+        var requests = _explorer.Questions.Select(question =>
+            _explorer.AskAsync(question.Id, runId, truckId, cancellationToken));
+        var results = await Task.WhenAll(requests);
+        return results.OfType<ExplorerAnswer>().ToArray();
+    }
+
+    private async Task<string> AnswerOpenQuestionAsync(
+        string text,
+        string runId,
+        string truckId,
+        IReadOnlyList<ExplorerAnswer> evidence,
+        CancellationToken cancellationToken)
     {
         var facts = new StringBuilder()
-            .AppendLine($"Domanda: {text}")
-            .AppendLine($"RunId: {evidence.RunId}")
-            .AppendLine($"Risultato: {evidence.Narrative}");
-        foreach (var item in evidence.Evidence)
-            facts.AppendLine($"- {item.Kind}; {item.Label}; {item.Value}; fonte={item.Source}; {item.Explanation}");
+            .AppendLine("Answer the user's exact question. Do not classify it into a predefined question.")
+            .AppendLine("Combine any relevant evidence sets below. Use no facts outside this evidence.")
+            .AppendLine("If the evidence cannot answer the question, say what evidence is missing instead of answering a nearby question.")
+            .AppendLine("Reply in Italian in at most 140 words.")
+            .AppendLine()
+            .AppendLine($"User question: {text}")
+            .AppendLine($"Selected RunId: {runId}")
+            .AppendLine($"Selected truck: {truckId}");
+
+        foreach (var answer in evidence)
+        {
+            facts.AppendLine()
+                .AppendLine($"EVIDENCE SET [{answer.QuestionId}]")
+                .AppendLine($"Verified result: {answer.Narrative}")
+                .AppendLine($"Subject: {answer.SubjectType} {answer.SubjectId}")
+                .AppendLine($"Entity path: {string.Join(" -> ", answer.EntityPath)}")
+                .AppendLine($"Source: {answer.Source}");
+
+            foreach (var metric in answer.Metrics)
+                facts.AppendLine($"Metric: {metric.Label}={metric.Value}; note={metric.Note}");
+            foreach (var item in answer.Evidence)
+                facts.AppendLine($"Fact: kind={item.Kind}; label={item.Label}; value={item.Value}; source={item.Source}; explanation={item.Explanation}");
+        }
 
         var response = await _chat!.GetResponseAsync(
-            $"{_systemPrompt}\n\nSpiega in italiano, in massimo 100 parole, usando esclusivamente queste evidenze:\n{facts}",
+            $"{_systemPrompt}\n\n{facts}",
             cancellationToken: cancellationToken);
         return response.Text.Trim();
     }
@@ -103,5 +138,5 @@ public sealed class IndustrialChatService
         _ => "The configured AI provider could not be initialized. See the server log for details."
     };
 
-    private const string DefaultPrompt = "Sei Ralf, l'interlocutore dell'Industrial Explorer. Non inventare misure, entità, relazioni o causalità.";
+    private const string DefaultPrompt = "You are Ralf, the Industrial Explorer conversational interface. Answer open questions only from supplied evidence. Never invent measurements, entities, relationships, or causality.";
 }

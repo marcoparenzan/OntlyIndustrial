@@ -133,9 +133,11 @@ again for boundary validation. Before publishing, each payload is checked
 against its expected Ontly type. The Fabric adapter unwraps scalar values into
 the existing flat envelope, so Eventstream mappings remain unchanged.
 
-Ralf interprets natural language, selects an allow-listed question, and explains
-the evidence trail. It cannot submit arbitrary KQL. Without an AI provider, the
-page uses a declared deterministic classifier.
+Ralf receives the original natural-language question together with the evidence
+returned by every verified question executor for the selected run. It may combine
+those evidence sets, but it cannot submit arbitrary KQL or introduce facts outside
+them. When the evidence cannot answer the question, it identifies the gap. Without
+an AI provider, the page uses a declared deterministic single-question matcher.
 
 ## Physical scenario
 

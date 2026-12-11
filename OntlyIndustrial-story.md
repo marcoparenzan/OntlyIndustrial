@@ -175,8 +175,9 @@ GET /api/assets/package/P004/relationships
 
 Every answer reports `RunId`, source, timestamp, unit, and its `observed`,
 `correlated`, or `estimated` classification. `/chat` calls the same service,
-preserves the RunId, and displays evidence. Ralf classifies and explains while
-the C# executor remains allow-listed.
+preserves the RunId, and displays evidence. Ralf receives the open prompt and
+combines evidence from the verified C# executors without generating arbitrary
+KQL. If the evidence does not support an answer, it describes what is missing.
 
 ## Closing statement
 

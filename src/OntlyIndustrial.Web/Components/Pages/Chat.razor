@@ -23,7 +23,7 @@
             </select>
         </label>
         <label><span>TRUCK</span><select @bind="TruckId" disabled="@Busy"><option>T01</option></select></label>
-        <div class="ralf-state" title="@ChatService.ConfigurationStatus"><i></i>@(ChatService.IsAiConfigured ? "RALF CONNECTED" : "DETERMINISTIC FALLBACK")</div>
+        <div class="ralf-state" title="@ChatService.ConfigurationStatus"><i></i>@(ChatService.IsAiConfigured ? "RALF · OPEN + GROUNDED" : "DETERMINISTIC FALLBACK")</div>
     </section>
 
     <main>
@@ -32,7 +32,7 @@
             {
                 <div class="welcome">
                     <strong>Che cosa vuoi sapere da questa simulazione?</strong>
-                    <p>Prova: “Quale package ha inciso di più?”, “Qual è stato il picco del motore?” oppure “Che cosa è finito sul camion?”.</p>
+                    <p>La domanda è aperta. Ralf combina le evidenze verificate disponibili per il run selezionato e dichiara quando non bastano.</p>
                 </div>
             }
             @foreach (var message in Messages)
@@ -43,16 +43,22 @@
             }
         </section>
 
-        @if (LastReply?.Evidence is { } answer)
+        @if (LastReply is { Evidence.Count: > 0 } reply)
         {
             <aside class="evidence">
-                <header><span>EVIDENCE</span><strong>@answer.SubjectId</strong></header>
-                <p>@answer.Narrative</p>
-                @foreach (var item in answer.Evidence)
+                <header><span>EVIDENCE SETS</span><strong>@reply.Evidence.Count</strong></header>
+                @foreach (var answer in reply.Evidence)
                 {
-                    <article><span>@item.Kind</span><strong>@item.Value</strong><small>@item.Source</small></article>
+                    <section class="evidence-set">
+                        <h2>@answer.SubjectId</h2>
+                        <p>@answer.Narrative</p>
+                        @foreach (var item in answer.Evidence)
+                        {
+                            <article><span>@item.Kind</span><strong>@item.Value</strong><small>@item.Source</small></article>
+                        }
+                    </section>
                 }
-                <footer>RUN · @answer.RunId<br />QUESTION · @LastReply.QuestionId<br />MODEL · @LastReply.ModelId</footer>
+                <footer>RUN · @reply.Evidence[0].RunId<br />MODE · @reply.Mode<br />MODEL · @reply.ModelId</footer>
             </aside>
         }
     </main>

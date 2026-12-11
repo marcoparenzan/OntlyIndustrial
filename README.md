@@ -119,7 +119,7 @@ The Web experiences are:
 
 - `/`: simulator, Eventstream configuration, and live HMI
 - `/explore`: `RunId` selection, analytical answer, and evidence trail
-- `/chat`: Ralf conversation over the same allow-listed questions and evidence
+- `/chat`: open Ralf conversation grounded in all verified evidence available for the selected run
 
 External clients can use the read-only API:
 
@@ -130,8 +130,13 @@ External clients can use the read-only API:
 - `GET /api/explorer/runs/{runId}/package-impact?truckId=T01`
 
 The page, API, and chat share one application service and the same parameterized
-queries. Clients do not duplicate KQL logic. Every answer distinguishes
-`Observed / Correlated / Estimated` evidence.
+queries. Clients do not duplicate KQL logic. In AI mode, chat does not classify
+the prompt into one predefined question: it executes every verified question
+executor, gives their evidence sets and the original prompt to Ralf, and asks
+Ralf to combine only relevant facts. Unsupported questions produce an explicit
+evidence gap. Without an AI provider, the deterministic single-question matcher
+remains available as a fallback. Every answer distinguishes `Observed /
+Correlated / Estimated` evidence.
 
 To connect `/explore` to Eventhouse, set `Fabric:FabricQueryUri` and
 `Fabric:FabricDatabase` in external configuration. Without a Query URI, the

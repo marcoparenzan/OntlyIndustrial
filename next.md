@@ -36,10 +36,13 @@ and the distinction between observed, correlated, and estimated values.
 
 ### 3. Ralf chat with controlled tools
 
-`/chat` uses `RalfAI.Providers` to classify requests and explain the evidence
-trail. It can select only questions declared in `Questions/questions.py` that
-have an allow-listed C# executor. It does not generate free-form joins or client
-queries. Without an AI provider, it uses a deterministic fallback.
+`/chat` uses `RalfAI.Providers` as an open, evidence-grounded interface. For the
+selected run, the application executes all questions declared in
+`Questions/questions.py` that have a verified C# executor. Ralf receives the
+original prompt and all returned evidence sets, then combines only the facts
+needed for the answer. It does not generate free-form joins or client queries,
+and it states when the evidence is insufficient. Without an AI provider, it uses
+a deterministic single-question fallback.
 
 ### 4. External definitions
 

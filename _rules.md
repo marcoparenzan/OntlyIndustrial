@@ -78,8 +78,9 @@ documentation, and presentations in this repository.
   KQL from a browser, API caller, or language model.
 - A question response must include its evidence source, selected `RunId`, relevant
   timestamp, units, and evidence classification where applicable.
-- Ralf may select a supported question and explain returned evidence. It must not
-  invent entities, measurements, relationships, or causal claims.
+- Ralf receives the original prompt and may synthesize across the evidence returned
+  by all supported executors. It must not generate KQL or invent entities,
+  measurements, relationships, or causal claims.
 - When evidence is missing or ambiguous, return that limitation explicitly.
 - Keep deterministic query execution independent from the optional AI provider so
   the explorer remains useful when the model is unavailable.
